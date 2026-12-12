@@ -108,6 +108,29 @@
       0%, 100% { opacity: 0.5; transform: scale(0.9); }
       50% { opacity: 1; transform: scale(1.2); }
     }
+    @keyframes spinStar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .page-loader {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-height: 260px;
+      color: var(--muted);
+      font-size: 13.5px;
+      animation: fadeUp .3s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .page-loader img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(242, 100, 132, 0.4));
+      animation: spinStar 2.2s linear infinite;
+    }
 
     /* Editorial login layout */
     .login-stage {
@@ -504,13 +527,18 @@
         <img src="/icon.png" alt="222" />
         <span>Espacios Compartidos</span>
       </a>
-      <a class="back" id="headerBack" href="/">← Volver a 222</a>
+      <a class="back" id="headerBack" href="/" hidden>← Volver a 222</a>
       <button class="back" id="headerLogout" type="button" style="cursor:pointer;font-family:inherit;" hidden>Cerrar sesión</button>
     </div>
   </header>
 
   <main>
-    <section id="loginView" class="login-stage">
+    <div id="loadingView" class="page-loader" role="status" aria-live="polite">
+      <img src="/icon.png" alt="Cargando" />
+      <span>Cargando…</span>
+    </div>
+
+    <section id="loginView" class="login-stage" hidden>
       <div class="login-copy">
         <div class="eyebrow">
           <span class="eyebrow-dot"></span>
@@ -613,6 +641,7 @@
       const SUPABASE_KEY = 'sb_publishable_IR0AZMWCO95FSvvnrmxBqA_uS8PUO0S';
       const cliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+      const loadingView = document.getElementById('loadingView');
       const loginView = document.getElementById('loginView');
       const accountView = document.getElementById('accountView');
       const loginForm = document.getElementById('loginForm');
@@ -778,8 +807,15 @@
       }
 
       async function cargarCuenta() {
-        const { data: { user } } = await cliente.auth.getUser();
+        let user = null;
+        try {
+          const { data } = await cliente.auth.getUser();
+          user = data?.user || null;
+        } catch {
+          user = null;
+        }
         if (!user) {
+          loadingView.hidden = true;
           loginView.hidden = false;
           accountView.hidden = true;
           headerBack.hidden = false;
@@ -788,10 +824,6 @@
           actualizarRuta('');
           return;
         }
-        loginView.hidden = true;
-        accountView.hidden = false;
-        headerBack.hidden = true;
-        headerLogout.hidden = false;
 
         const [{ data: usuario }, { data: miembros }, { data: espacios }] = await Promise.all([
           cliente.from('usuarios').select('usuario').eq('usuario_id', user.id).maybeSingle(),
@@ -852,6 +884,12 @@
           miembros: listaMiembros,
           espacios: lista,
         };
+
+        loadingView.hidden = true;
+        loginView.hidden = true;
+        accountView.hidden = false;
+        headerBack.hidden = true;
+        headerLogout.hidden = false;
       }
 
       loginForm.addEventListener('submit', async (e) => {
