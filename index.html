@@ -567,13 +567,16 @@
       transition: transform .45s cubic-bezier(.22,1,.36,1), color .35s ease, opacity .35s ease;
       pointer-events: none;
     }
-    .feat:hover {
+    .feat:hover,
+    .feat.is-focused {
       transform: translateY(-6px);
       border-color: rgba(242, 100, 132, 0.55);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 0 28px rgba(242, 100, 132, 0.08);
     }
-    .feat:hover::before { opacity: 1; }
-    .feat:hover::after {
+    .feat:hover::before,
+    .feat.is-focused::before { opacity: 1; }
+    .feat:hover::after,
+    .feat.is-focused::after {
       opacity: 1;
       color: var(--accent3);
       transform: rotate(90deg) scale(1.2);
@@ -701,8 +704,12 @@
       .hero { padding: 52px 0 40px; }
       .hero p.lead { font-size: 15.5px; margin-bottom: 28px; }
       .actions { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; }
-      .journey { grid-template-columns: 1fr; gap: 20px; margin-bottom: 32px; }
-      .journey::before { display: none; }
+      .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 30px; }
+      .journey::before { top: 17px; left: 16%; right: 16%; }
+      .journey-step { padding: 0 2px; }
+      .journey-num { width: 34px; height: 34px; font-size: 14px; margin-bottom: 8px; }
+      .journey-step h3 { font-size: 12.5px; line-height: 1.25; margin-bottom: 4px; }
+      .journey-step p { font-size: 11px; line-height: 1.35; }
       .tabs-bar { gap: 6px; margin-bottom: 20px; }
       .tab-btn { padding: 7px 13px; font-size: 12.5px; }
       .carousel-wrap { min-height: 550px; }
@@ -763,17 +770,17 @@
         <div class="journey-step">
           <div class="journey-num serif">01</div>
           <h3>Crea tu cuenta</h3>
-          <p>Entra con correo, usuario o Google y elige tu estilo.</p>
+          <p>Correo, usuario o Google.</p>
         </div>
         <div class="journey-step">
           <div class="journey-num serif">02</div>
           <h3>Comparte el código</h3>
-          <p>Un código de 8 caracteres para vincular pareja o amistad.</p>
+          <p>Código de 8 caracteres.</p>
         </div>
         <div class="journey-step">
           <div class="journey-num serif">03</div>
           <h3>Todo sincronizado</h3>
-          <p>Notas, recuerdos, calendario y deseos al instante.</p>
+          <p>Al instante en ambos móviles.</p>
         </div>
       </div>
 
@@ -1158,13 +1165,62 @@
       }, { threshold: 0.1 });
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-      document.querySelectorAll('.feat').forEach((card) => {
+      const featCards = Array.from(document.querySelectorAll('.feat'));
+      const lateralSpots = [
+        [14, 22], [86, 24], [14, 78], [86, 76], [12, 46], [88, 54],
+      ];
+
+      featCards.forEach((card, idx) => {
+        const [x, y] = lateralSpots[idx % lateralSpots.length];
+        card.style.setProperty('--mx', `${x}%`);
+        card.style.setProperty('--my', `${y}%`);
         card.addEventListener('mousemove', (e) => {
           const r = card.getBoundingClientRect();
           card.style.setProperty('--mx', `${e.clientX - r.left}px`);
           card.style.setProperty('--my', `${e.clientY - r.top}px`);
         });
       });
+
+      let scrollTicking = false;
+      function updateScrollFocus() {
+        scrollTicking = false;
+        if (window.innerWidth > 900) {
+          featCards.forEach((c) => c.classList.remove('is-focused'));
+          return;
+        }
+        const midY = window.innerHeight * 0.52;
+        let closest = null;
+        let bestDist = Infinity;
+        featCards.forEach((card) => {
+          const r = card.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          const dist = Math.abs((r.top + r.height / 2) - midY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            closest = card;
+          }
+        });
+        featCards.forEach((card, idx) => {
+          const active = card === closest && bestDist < window.innerHeight * 0.38;
+          card.classList.toggle('is-focused', active);
+          if (active) {
+            const r = card.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1, 1 - (r.top / window.innerHeight)));
+            const x = lateralSpots[idx % lateralSpots.length][0];
+            const y = Math.round(18 + progress * 64);
+            card.style.setProperty('--mx', `${x}%`);
+            card.style.setProperty('--my', `${y}%`);
+          }
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollFocus);
+        }
+      }, { passive: true });
+      updateScrollFocus();
     })();
   </script>
 </body>
