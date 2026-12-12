@@ -204,13 +204,16 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 18px;
-      padding: 24px 28px;
+      gap: 22px;
+      padding: 28px 30px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 24px;
+      border-radius: 26px;
       position: relative;
       overflow: hidden;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.40);
       animation: fadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
     }
     .account-hero::before {
@@ -221,28 +224,105 @@
       right: 10%;
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--accent), var(--accent3), transparent);
-      opacity: 0.65;
+      opacity: 0.7;
+    }
+    .account-hero::after {
+      content: '✦';
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0.35;
+      pointer-events: none;
     }
     .account-id {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
-    .avatar-lg {
-      width: 54px;
-      height: 54px;
+    .avatar-btn {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      padding: 0;
+      border: 2px solid rgba(242, 100, 132, 0.45);
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
       color: #0F090D;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 30px;
       font-weight: 600;
       flex-shrink: 0;
-      box-shadow: 0 8px 24px rgba(242, 100, 132, 0.25);
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(242, 100, 132, 0.28);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
-    .account-hero h1 { margin: 0 0 2px; font-size: clamp(24px, 3.2vw, 30px); font-weight: 400; }
+    .avatar-btn:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+      box-shadow: 0 12px 34px rgba(242, 100, 132, 0.38);
+    }
+    .avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .avatar-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 9, 13, 0.62);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .avatar-btn:hover .avatar-overlay,
+    .avatar-btn:focus-visible .avatar-overlay {
+      opacity: 1;
+    }
+    .account-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(15, 9, 13, 0.7);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sync-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    .photo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13.5px;
+      border-radius: 999px;
+    }
+    .account-hero h1 { margin: 0 0 2px; font-size: clamp(26px, 3.4vw, 34px); font-weight: 400; line-height: 1.15; }
     .account-hero .lead { margin: 0; font-size: 14px; }
 
     .grid {
@@ -424,7 +504,8 @@
         <img src="/icon.png" alt="222" />
         <span>Espacios Compartidos</span>
       </a>
-      <a class="back" href="/">← Volver a 222</a>
+      <a class="back" id="headerBack" href="/">← Volver a 222</a>
+      <button class="back" id="headerLogout" type="button" style="cursor:pointer;font-family:inherit;" hidden>Cerrar sesión</button>
     </div>
   </header>
 
@@ -470,13 +551,29 @@
     <section id="accountView" hidden>
       <div class="account-hero">
         <div class="account-id">
-          <div class="avatar-lg" id="accountAvatar">2</div>
+          <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Cambiar foto de perfil" title="Cambiar foto de perfil">
+            <span id="accountAvatar">2</span>
+            <img id="accountPhoto" alt="Foto de perfil" hidden />
+            <span class="avatar-overlay" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </span>
+          </button>
+          <input id="photoInput" type="file" accept="image/*" hidden />
           <div>
             <h1 class="serif" id="accountTitle">Tu cuenta</h1>
             <p class="lead" id="accountSubtitle">Cargando tus datos…</p>
+            <div class="account-meta">
+              <span class="sync-pill"><span class="sync-pill-dot"></span>Sincronizada con la app</span>
+            </div>
           </div>
         </div>
-        <button class="btn btn-ghost" type="button" id="logoutBtn">Cerrar sesión</button>
+        <div class="photo-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="changePhotoBtn">Cambiar foto</button>
+          <button class="btn btn-danger btn-sm" type="button" id="removePhotoBtn" hidden>Quitar</button>
+        </div>
       </div>
 
       <div class="grid">
@@ -512,8 +609,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (function () {
-      const SUPABASE_URL = 'https://pnfcdpjqjdgvvrwzhbcs.supabase.co';
-      const SUPABASE_KEY = 'sb_publishable_1nTAGcvSrWicXz-6RNW13Q_07-7BVWq';
+      const SUPABASE_URL = 'https://bfpwuzafdktykuimlmad.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_IR0AZMWCO95FSvvnrmxBqA_uS8PUO0S';
       const cliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
       const loginView = document.getElementById('loginView');
@@ -525,16 +622,23 @@
       const accountTitle = document.getElementById('accountTitle');
       const accountSubtitle = document.getElementById('accountSubtitle');
       const accountAvatar = document.getElementById('accountAvatar');
+      const accountPhoto = document.getElementById('accountPhoto');
+      const avatarBtn = document.getElementById('avatarBtn');
+      const changePhotoBtn = document.getElementById('changePhotoBtn');
+      const removePhotoBtn = document.getElementById('removePhotoBtn');
+      const photoInput = document.getElementById('photoInput');
       const toggleClave = document.getElementById('toggleClave');
       const claveInput = document.getElementById('clave');
       const spacesSummary = document.getElementById('spacesSummary');
       const spacesList = document.getElementById('spacesList');
       const downloadBtn = document.getElementById('downloadBtn');
-      const logoutBtn = document.getElementById('logoutBtn');
+      const headerBack = document.getElementById('headerBack');
+      const headerLogout = document.getElementById('headerLogout');
       const deleteBtn = document.getElementById('deleteBtn');
       const confirmDelete = document.getElementById('confirmDelete');
 
       let cacheExport = null;
+      let estadoCuenta = null;
 
       function mostrarMsg(el, texto, esError) {
         el.textContent = texto;
@@ -570,21 +674,129 @@
         document.title = nombreUsuario ? `@${nombreUsuario} — 222` : 'Mi cuenta — 222';
       }
 
+      function pintarAvatar(fotoUri, inicial) {
+        if (fotoUri) {
+          accountPhoto.src = fotoUri;
+          accountPhoto.hidden = false;
+          accountAvatar.hidden = true;
+          removePhotoBtn.hidden = false;
+        } else {
+          accountPhoto.removeAttribute('src');
+          accountPhoto.hidden = true;
+          accountAvatar.textContent = inicial || '2';
+          accountAvatar.hidden = false;
+          removePhotoBtn.hidden = true;
+        }
+      }
+
+      function optimizarFotoPerfil(archivo) {
+        return new Promise((resolve, reject) => {
+          const lector = new FileReader();
+          lector.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+          lector.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Formato de imagen no válido.'));
+            img.onload = () => {
+              const lado = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+              const sx = Math.floor(((img.naturalWidth || img.width) - lado) / 2);
+              const sy = Math.floor(((img.naturalHeight || img.height) - lado) / 2);
+              const canvas = document.createElement('canvas');
+              canvas.width = 240;
+              canvas.height = 240;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, sx, sy, lado, lado, 0, 0, 240, 240);
+              resolve(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = lector.result;
+          };
+          lector.readAsDataURL(archivo);
+        });
+      }
+
+      async function guardarFotoEnCuenta(nuevaFoto) {
+        if (!estadoCuenta) return;
+        mostrarMsg(accountMsg, '', false);
+        changePhotoBtn.disabled = true;
+        removePhotoBtn.disabled = true;
+        try {
+          const { miembros, espacios, inicial } = estadoCuenta;
+          const ahora = Date.now();
+          const ahoraISO = new Date(ahora).toISOString();
+
+          const { error: errMeta } = await cliente.auth.updateUser({
+            data: { foto: nuevaFoto || '', fotoU: ahora },
+          });
+          if (errMeta) throw errMeta;
+
+          for (const esp of espacios) {
+            const miembro = miembros.find((m) => m.espacio_id === esp.id);
+            const clavePerfil = miembro?.lado === 'b' ? 'pareja' : 'yo';
+            const datos = JSON.parse(JSON.stringify(esp.datos || {}));
+            const perfilActual = datos[clavePerfil] || {};
+            const fotoAnterior = perfilActual.foto || '';
+            const prevFotos = Array.isArray(perfilActual.fotos) ? perfilActual.fotos.filter(Boolean) : [];
+
+            let siguientesFotos;
+            if (nuevaFoto) {
+              siguientesFotos = [nuevaFoto, ...prevFotos.filter((u) => u !== nuevaFoto && u !== fotoAnterior)].slice(0, 3);
+            } else {
+              siguientesFotos = prevFotos.filter((u) => u !== fotoAnterior);
+            }
+
+            datos[clavePerfil] = {
+              ...perfilActual,
+              foto: nuevaFoto || siguientesFotos[0] || '',
+              fotos: siguientesFotos,
+              fotoU: ahora,
+            };
+
+            const { error: errEspacio } = await cliente
+              .from('espacios')
+              .update({ datos, actualizado: ahoraISO })
+              .eq('id', esp.id);
+            if (errEspacio) throw errEspacio;
+            esp.datos = datos;
+          }
+
+          estadoCuenta.foto = nuevaFoto || '';
+          pintarAvatar(estadoCuenta.foto, inicial);
+          if (cacheExport) cacheExport.espacios = espacios;
+
+          mostrarMsg(
+            accountMsg,
+            nuevaFoto
+              ? 'Foto de perfil actualizada y sincronizada con tu móvil.'
+              : 'Foto de perfil eliminada y sincronizada con tu móvil.',
+            false
+          );
+        } catch (err) {
+          mostrarMsg(accountMsg, errorEnEspanol(err, 'No se pudo actualizar la foto. Inténtalo de nuevo.'), true);
+        } finally {
+          changePhotoBtn.disabled = false;
+          removePhotoBtn.disabled = false;
+        }
+      }
+
       async function cargarCuenta() {
         const { data: { user } } = await cliente.auth.getUser();
         if (!user) {
           loginView.hidden = false;
           accountView.hidden = true;
+          headerBack.hidden = false;
+          headerLogout.hidden = true;
+          estadoCuenta = null;
           actualizarRuta('');
           return;
         }
         loginView.hidden = true;
         accountView.hidden = false;
+        headerBack.hidden = true;
+        headerLogout.hidden = false;
 
         const [{ data: usuario }, { data: miembros }, { data: espacios }] = await Promise.all([
           cliente.from('usuarios').select('usuario').eq('usuario_id', user.id).maybeSingle(),
-          cliente.from('miembros').select('espacio_id, lado, unido').eq('usuario_id', user.id),
-          cliente.from('espacios').select('id, tipo, codigo, datos, creado'),
+          cliente.from('miembros').select('espacio_id, lado').eq('usuario_id', user.id),
+          cliente.from('espacios').select('id, tipo, codigo, datos'),
         ]);
 
         const nombreUsuario = usuario?.usuario || '';
@@ -593,9 +805,34 @@
         accountTitle.textContent = nombreUsuario ? `@${nombreUsuario}` : 'Tu cuenta';
         accountSubtitle.textContent = user.email || user.id;
         const inicial = (nombreUsuario || user.email || '2').trim().charAt(0).toUpperCase();
-        accountAvatar.textContent = inicial || '2';
 
         const lista = espacios || [];
+        const listaMiembros = miembros || [];
+
+        let fotoActual = '';
+        for (const esp of lista) {
+          const miembro = listaMiembros.find((m) => m.espacio_id === esp.id);
+          const clavePerfil = miembro?.lado === 'b' ? 'pareja' : 'yo';
+          const perfil = esp.datos?.[clavePerfil];
+          const fotoEspacio = perfil?.foto || (Array.isArray(perfil?.fotos) ? perfil.fotos[0] : '') || '';
+          if (fotoEspacio) {
+            fotoActual = fotoEspacio;
+            break;
+          }
+        }
+        if (!fotoActual && user.user_metadata?.foto) {
+          fotoActual = user.user_metadata.foto;
+        }
+
+        estadoCuenta = {
+          user,
+          miembros: listaMiembros,
+          espacios: lista,
+          inicial,
+          foto: fotoActual,
+        };
+        pintarAvatar(fotoActual, inicial);
+
         spacesSummary.textContent = lista.length
           ? `Tienes ${lista.length} ${lista.length === 1 ? 'espacio activo' : 'espacios activos'}.`
           : 'Todavía no tienes ningún espacio compartido.';
@@ -603,9 +840,8 @@
         spacesList.innerHTML = '';
         lista.forEach((esp) => {
           const li = document.createElement('li');
-          const fecha = esp.creado ? new Date(esp.creado).toLocaleDateString('es-ES') : '';
           const esAmistad = esp.tipo === 'amistad';
-          li.innerHTML = `<span class="space-tag"><span class="space-dot${esAmistad ? ' is-friend' : ''}"></span>Espacio de ${esAmistad ? 'amistad' : 'pareja'}</span><span>${fecha}</span>`;
+          li.innerHTML = `<span class="space-tag"><span class="space-dot${esAmistad ? ' is-friend' : ''}"></span>Espacio de ${esAmistad ? 'amistad' : 'pareja'}</span><span>${esp.codigo || ''}</span>`;
           spacesList.appendChild(li);
         });
 
@@ -613,7 +849,7 @@
           exportadoEn: new Date().toISOString(),
           cuenta: { id: user.id, correo: user.email, creado: user.created_at },
           usuario: nombreUsuario || null,
-          miembros: miembros || [],
+          miembros: listaMiembros,
           espacios: lista,
         };
       }
@@ -669,11 +905,32 @@
         mostrarMsg(accountMsg, 'Archivo JSON descargado.', false);
       });
 
-      logoutBtn.addEventListener('click', async () => {
+      headerLogout.addEventListener('click', async () => {
         await cliente.auth.signOut({ scope: 'local' });
         cacheExport = null;
+        estadoCuenta = null;
         mostrarMsg(accountMsg, '', false);
         await cargarCuenta();
+      });
+
+      [avatarBtn, changePhotoBtn].forEach((btn) => {
+        btn.addEventListener('click', () => photoInput.click());
+      });
+
+      photoInput.addEventListener('change', async () => {
+        const archivo = photoInput.files?.[0];
+        photoInput.value = '';
+        if (!archivo) return;
+        try {
+          const dataUri = await optimizarFotoPerfil(archivo);
+          await guardarFotoEnCuenta(dataUri);
+        } catch (err) {
+          mostrarMsg(accountMsg, errorEnEspanol(err, 'No se pudo procesar la imagen.'), true);
+        }
+      });
+
+      removePhotoBtn.addEventListener('click', () => {
+        guardarFotoEnCuenta('');
       });
 
       deleteBtn.addEventListener('click', async () => {
