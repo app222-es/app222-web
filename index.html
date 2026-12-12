@@ -360,16 +360,15 @@
       width: 100%;
       height: 100%;
       background: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(242, 100, 132, 0.12), transparent 48%),
+        radial-gradient(circle at 80% 80%, rgba(255, 160, 77, 0.08), transparent 48%);
       border: 1px solid rgba(56, 36, 47, 0.75);
       border-radius: 25px;
+      padding: 15px 13px 11px;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
-    }
-    .phone-inner img.shot {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
     }
 
     .stage-caption {
@@ -817,47 +816,238 @@
       </div>
 
       <div class="tabs-bar" id="screenTabs">
-        <button class="tab-btn active" data-index="0">Inicio</button>
-        <button class="tab-btn" data-index="1">Calendario</button>
-        <button class="tab-btn" data-index="2">Deseos</button>
-        <button class="tab-btn" data-index="3">Planes</button>
+        <button class="tab-btn active" data-index="0">Acceso</button>
+        <button class="tab-btn" data-index="1">Inicio</button>
+        <button class="tab-btn" data-index="2">Calendario</button>
+        <button class="tab-btn" data-index="3">Deseos</button>
+        <button class="tab-btn" data-index="4">Planes</button>
+        <button class="tab-btn" data-index="5">Perfil</button>
       </div>
 
       <div class="carousel-wrap" id="showcase">
-        <!-- 0: Inicio -->
-        <div class="phone-frame" data-index="0" data-title="Inicio y dial 222" data-desc="Vuestro espacio principal con el dial de tiempo juntos, tarjetas gemelas, canción dedicada, pregunta del día y notas de 24 horas." data-pills="Dial 222|Ánimo en vivo|Notas 24 h|Canciones">
+        <!-- 0: Acceso -->
+        <div class="phone-frame" data-index="0" data-title="Acceso limpio" data-desc="Entra con usuario, correo o Google en un toque. Si olvidas tu contraseña, la recuperas en 3 pasos con verificación real de 8 dígitos y medidor de fortaleza." data-pills="Google OAuth|Código de 8 dígitos|Comprobación en vivo">
           <div class="phone-inner">
-            <img class="shot" src="/capturas/inicio.png" alt="Pantalla de Inicio en 222" loading="lazy" />
+            <img class="login-logo" src="/icon.png" alt="222" />
+            <div class="login-tabs">
+              <span class="serif login-tab-on">Entrar</span>
+              <span class="serif login-tab-off">Crear cuenta</span>
+            </div>
+            <div class="line-input"><span>Usuario o correo</span></div>
+            <div class="line-input"><span>Contraseña</span><span>•••</span></div>
+            <div class="app-btn-grad">Entrar</div>
+            <div class="app-btn-sub">Continuar con Google</div>
+            <div style="text-align:center;margin-top:12px;font-size:10.5px;color:var(--muted);text-decoration:underline;">He olvidado mi contraseña</div>
           </div>
         </div>
 
-        <!-- 1: Calendario -->
-        <div class="phone-frame" data-index="1" data-title="Calendario y recuerdos" data-desc="Organiza eventos, cumpleaños y aniversarios con vuestro día 22 marcado cada mes, y guarda momentos con foto y fecha en vuestro álbum compartido." data-pills="Eventos|Día 22 especial|Álbum de recuerdos">
+        <!-- 1: Inicio -->
+        <div class="phone-frame" data-index="1" data-title="Inicio y dial 222" data-desc="Vuestro espacio principal con el dial de tiempo juntos, fusión de ánimo en tiempo real, pregunta del día, notas de 24 h con foto o dibujo y canciones dedicadas." data-pills="Dial 222|Ánimo en vivo|Notas 24 h|Canciones">
           <div class="phone-inner">
-            <img class="shot" src="/capturas/calendario.png" alt="Pantalla de Calendario en 222" loading="lazy" />
+            <div class="app-header">
+              <div class="app-header-left">
+                <img src="/icon.png" alt="222" />
+                <span class="serif" style="font-size:17px;">Alba</span>
+              </div>
+              <div class="app-header-right">
+                <span class="pill">♥ Juan</span>
+                <span class="pill">⚙</span>
+              </div>
+            </div>
+            <div class="app-body">
+              <div class="dial">
+                <div class="dial-ring"></div>
+                <div class="dial-center">
+                  <div class="serif num">222</div>
+                  <div class="lbl">14 meses</div>
+                </div>
+              </div>
+              <div class="mood-row">
+                <div class="mood-box">
+                  <div class="avatar" style="background:linear-gradient(135deg,#F26484,#FFA04D);">A</div>
+                  <div>
+                    <div style="font-size:10.5px;font-weight:500;">Alba</div>
+                    <div style="font-size:9px;color:var(--muted);">Con ganas de verte</div>
+                  </div>
+                </div>
+                <div class="mood-box">
+                  <div class="avatar" style="background:#84C3A5;">J</div>
+                  <div>
+                    <div style="font-size:10.5px;font-weight:500;">Juan</div>
+                    <div style="font-size:9px;color:var(--muted);">Pensando en ti</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Pregunta del día</div>
+                <div class="serif" style="font-size:12.5px;line-height:1.35;">¿Qué pequeño plan improvisarías este finde?</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Nota · 24 h</div>
+                <div style="font-size:11px;">«Te he dejado café hecho antes de salir.»</div>
+              </div>
+            </div>
+            <div class="app-tabs">
+              <span class="on">Inicio</span><span>Calendario</span><span>Deseos</span><span>Planes</span>
+            </div>
           </div>
         </div>
 
-        <!-- 2: Deseos -->
-        <div class="phone-frame" data-index="2" data-title="Deseos sorpresa" data-desc="Guarda lo que te gustaría recibir y consulta la lista de la otra persona. Marca «Se lo regalo yo» para reservarlo en secreto sin estropear la sorpresa." data-pills="Míos, suyos y juntos|Reserva secreta|Sin spoilers">
+        <!-- 2: Calendario -->
+        <div class="phone-frame" data-index="2" data-title="Calendario y recuerdos" data-desc="Organiza eventos, cumpleaños y aniversarios con vuestro día 22 marcado cada mes, y guarda momentos con foto y fecha en vuestro álbum compartido." data-pills="Eventos|Día 22 especial|Álbum de recuerdos">
           <div class="phone-inner">
-            <img class="shot" src="/capturas/deseos.png" alt="Pantalla de Deseos en 222" loading="lazy" />
+            <div class="app-header">
+              <div class="app-header-left">
+                <img src="/icon.png" alt="222" />
+                <span class="serif" style="font-size:17px;">Alba</span>
+              </div>
+              <div class="app-header-right">
+                <span class="pill">♥ Juan</span>
+                <span class="pill">⚙</span>
+              </div>
+            </div>
+            <div class="app-body">
+              <div class="seg"><span class="on">Mes</span><span>Recuerdos</span></div>
+              <div class="mini-card">
+                <div class="mini-label">Diciembre</div>
+                <div class="cal-grid" style="margin-bottom:4px;font-size:9px;">
+                  <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div class="cal-grid">
+                  <span class="cal-day">7</span><span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day">10</span><span class="cal-day">11</span><span class="cal-day mark">12</span><span class="cal-day">13</span>
+                  <span class="cal-day">14</span><span class="cal-day mark">15</span><span class="cal-day">16</span><span class="cal-day">17</span><span class="cal-day">18</span><span class="cal-day">19</span><span class="cal-day">20</span>
+                  <span class="cal-day">21</span><span class="cal-day star">22 ★</span><span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day mark">25</span><span class="cal-day">26</span><span class="cal-day">27</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Día 22 · Especial</div>
+                <div style="font-size:11.5px;">Aniversario · Cena en el centro</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Último recuerdo</div>
+                <div style="font-size:11px;color:var(--muted);">Atardecer en la playa · 12 dic</div>
+              </div>
+            </div>
+            <div class="app-tabs">
+              <span>Inicio</span><span class="on">Calendario</span><span>Deseos</span><span>Planes</span>
+            </div>
           </div>
         </div>
 
-        <!-- 3: Planes -->
-        <div class="phone-frame" data-index="3" data-title="Planes y retos" data-desc="Apuntad ideas para hacer juntos, dejad que la app elija un plan al azar cuando no sepáis qué hacer y lanzaos retos con fecha límite y premio." data-pills="Sorteo al azar|Lista compartida|Retos con premio">
+        <!-- 3: Deseos -->
+        <div class="phone-frame" data-index="3" data-title="Deseos sorpresa" data-desc="Guarda lo que te gustaría recibir y consulta la lista de la otra persona. Marca «Se lo regalo yo» para reservarlo en secreto sin que nadie lo sepa." data-pills="Míos, suyos y juntos|Reserva secreta|Sin spoilers">
           <div class="phone-inner">
-            <img class="shot" src="/capturas/planes.png" alt="Pantalla de Planes en 222" loading="lazy" />
+            <div class="app-header">
+              <div class="app-header-left">
+                <img src="/icon.png" alt="222" />
+                <span class="serif" style="font-size:17px;">Alba</span>
+              </div>
+              <div class="app-header-right">
+                <span class="pill">♥ Juan</span>
+                <span class="pill">⚙</span>
+              </div>
+            </div>
+            <div class="app-body">
+              <div class="seg" style="grid-template-columns:repeat(3,1fr);">
+                <span>Míos</span><span class="on">De Juan</span><span>Juntos</span>
+              </div>
+              <div class="mini-card" style="display:flex;flex-direction:column;gap:6px;">
+                <div class="mini-label" style="margin-bottom:0;">Lista privada</div>
+                <div class="wish-item">
+                  <span>Libro de fotografía</span>
+                  <span class="tag-secret">Se lo regalo yo</span>
+                </div>
+                <div class="wish-item">
+                  <span>Vinilo edición especial</span>
+                  <span style="font-size:9.5px;color:var(--muted);">Libre</span>
+                </div>
+                <div class="wish-item">
+                  <span>Taza de cerámica</span>
+                  <span style="font-size:9.5px;color:var(--muted);">Libre</span>
+                </div>
+              </div>
+            </div>
+            <div class="app-tabs">
+              <span>Inicio</span><span>Calendario</span><span class="on">Deseos</span><span>Planes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Planes -->
+        <div class="phone-frame" data-index="4" data-title="Planes y retos" data-desc="Apuntad ideas para hacer juntos, dejad que la ruleta elija un plan al azar cuando no sepáis qué hacer y lanzaos retos con fecha límite y premio." data-pills="Sorteo al azar|Lista compartida|Retos con premio">
+          <div class="phone-inner">
+            <div class="app-header">
+              <div class="app-header-left">
+                <img src="/icon.png" alt="222" />
+                <span class="serif" style="font-size:17px;">Alba</span>
+              </div>
+              <div class="app-header-right">
+                <span class="pill">♥ Juan</span>
+                <span class="pill">⚙</span>
+              </div>
+            </div>
+            <div class="app-body">
+              <div class="seg"><span class="on">Planes</span><span>Retos</span></div>
+              <div class="mini-card" style="text-align:center;">
+                <div class="mini-label">Sorteo al azar</div>
+                <div class="serif" style="font-size:14.5px;margin-bottom:8px;">Ruta en coche al atardecer</div>
+                <div class="app-btn-grad" style="margin-top:0;padding:7px 12px;font-size:10.5px;">Sortear otro plan</div>
+              </div>
+              <div class="mini-card" style="display:flex;flex-direction:column;gap:6px;">
+                <div class="mini-label" style="margin-bottom:0;">Lista de ideas</div>
+                <div class="wish-item"><span>Cena casera de ramen</span><span style="font-size:9.5px;color:var(--muted);">Pendiente</span></div>
+                <div class="wish-item"><span>Picnic en el parque</span><span style="font-size:9.5px;color:var(--sage);">Hecho</span></div>
+              </div>
+            </div>
+            <div class="app-tabs">
+              <span>Inicio</span><span>Calendario</span><span>Deseos</span><span class="on">Planes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: Perfil -->
+        <div class="phone-frame" data-index="5" data-title="Tarjeta de perfil" data-desc="Añade hasta 3 fotos, una bio corta, tallas, alergias y gustos específicos en chips para que la otra persona tenga siempre a mano lo que te gusta." data-pills="Hasta 3 fotos|Gustos en chips|Tallas y alergias">
+          <div class="phone-inner">
+            <div class="app-header">
+              <div class="app-header-left">
+                <span class="serif" style="font-size:17px;">Tu perfil</span>
+              </div>
+              <div class="app-header-right">
+                <span class="pill">Vista previa</span>
+              </div>
+            </div>
+            <div class="app-body">
+              <div class="mini-card" style="display:flex;align-items:center;gap:9px;">
+                <div class="avatar" style="width:36px;height:36px;font-size:14px;background:linear-gradient(135deg,#F26484,#FFA04D);">A</div>
+                <div>
+                  <div class="serif" style="font-size:15px;">Alba · 24</div>
+                  <div style="font-size:10px;color:var(--muted);">Leo · Ella</div>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Sobre mí</div>
+                <div style="font-size:11px;">Flores secas, tardes de lluvia y café con hielo todo el año.</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">Gustos y tallas</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;">
+                  <span class="pill">Café: Cortado avena</span>
+                  <span class="pill">Talla: M</span>
+                  <span class="pill">Anillo: 12</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="dots-bar" id="screenDots" aria-label="Pantallas">
-        <button class="dot-btn active" data-index="0" aria-label="Inicio"></button>
-        <button class="dot-btn" data-index="1" aria-label="Calendario"></button>
-        <button class="dot-btn" data-index="2" aria-label="Deseos"></button>
-        <button class="dot-btn" data-index="3" aria-label="Planes"></button>
+        <button class="dot-btn" data-index="0" aria-label="Acceso"></button>
+        <button class="dot-btn active" data-index="1" aria-label="Inicio"></button>
+        <button class="dot-btn" data-index="2" aria-label="Calendario"></button>
+        <button class="dot-btn" data-index="3" aria-label="Deseos"></button>
+        <button class="dot-btn" data-index="4" aria-label="Planes"></button>
+        <button class="dot-btn" data-index="5" aria-label="Perfil"></button>
       </div>
       <div class="swipe-hint">← Desliza para ver las pantallas →</div>
 
@@ -936,14 +1126,16 @@
       const caption = document.getElementById('stageCaption');
       const showcase = document.getElementById('showcase');
       const total = phones.length;
-      let current = 0;
+      let current = 1; // Start on Inicio flanked by Acceso and Calendario
       let timer = null;
 
       function posClass(offset) {
         if (offset === 0) return 'is-center';
         if (offset === 1) return 'is-right';
         if (offset === total - 1) return 'is-left';
-        return 'is-far-right';
+        if (offset === 2) return 'is-far-right';
+        if (offset === total - 2) return 'is-far-left';
+        return 'is-hidden';
       }
 
       function show(idx) {
@@ -1006,7 +1198,7 @@
         startAuto();
       }, { passive: true });
 
-      show(0);
+      show(1);
       startAuto();
 
       const observer = new IntersectionObserver((entries) => {
