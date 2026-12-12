@@ -150,6 +150,16 @@
       transition: transform .15s, opacity .15s;
     }
     .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .beta-note {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
@@ -370,14 +380,15 @@
     <section class="hero">
       <div class="badge">
         <span class="badge-dot"></span>
-        <span>Privado · Para pareja o amistad</span>
+        <span>En fase beta · Pareja o amistad</span>
       </div>
       <h1>Un lugar propio para <span class="serif">cuidar lo vuestro</span></h1>
       <p>Notas de 24 horas, recuerdos, calendario compartido, deseos sorpresa y canciones dedicadas. Todo en una app minimalista diseñada solo para dos.</p>
       <div class="actions">
-        <a class="btn-primary" href="https://github.com/yoakeyinn/app222-web/releases/latest">Descargar para Android</a>
+        <span class="btn-primary btn-disabled" aria-disabled="true">Descargar para Android</span>
         <a class="btn-ghost" href="#capturas">Ver cómo es</a>
       </div>
+      <p class="beta-note">Actualmente en fase beta · Próximamente disponible.</p>
     </section>
 
     <section id="capturas">
@@ -525,8 +536,8 @@
     <section id="descargar">
       <div class="cta-box">
         <h2>Empieza vuestro espacio en <span class="serif">222</span></h2>
-        <p>Descarga la aplicación para Android, crea tu cuenta y comparte el código de invitación con esa persona.</p>
-        <a class="btn-primary" href="https://github.com/yoakeyinn/app222-web/releases/latest">Descargar APK para Android</a>
+        <p>Estamos ultimando la versión beta. Muy pronto podrás descargar la app para Android desde aquí.</p>
+        <span class="btn-primary btn-disabled" aria-disabled="true">Descargar APK · Próximamente</span>
       </div>
     </section>
   </main>
