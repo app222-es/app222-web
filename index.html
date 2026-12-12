@@ -476,15 +476,61 @@
     }
 
     /* Features */
-    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .feat {
+      position: relative;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 26px 24px;
+      transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .35s ease, opacity .6s ease;
     }
-    .feat h3 { margin: 0 0 8px; font-size: 16.5px; font-weight: 500; }
-    .feat p { margin: 0; color: var(--muted); font-size: 13.5px; font-weight: 300; }
+    .feat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      opacity: 0;
+      transform: scaleX(0.3);
+      transform-origin: left;
+      transition: opacity .35s ease, transform .4s cubic-bezier(.22,1,.36,1);
+    }
+    .feat:hover {
+      transform: translateY(-5px);
+      border-color: rgba(242, 100, 132, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .feat:hover::before {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .feat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .feat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulseSoft 2.6s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .feat h3 { margin: 0 0 9px; font-size: 17px; font-weight: 500; }
+    .feat p { margin: 0; color: var(--muted); font-size: 13.5px; font-weight: 300; line-height: 1.65; }
 
     /* FAQ */
     .faq-list {
@@ -858,34 +904,55 @@
 
     <section id="funciones" class="reveal">
       <div class="sec-head">
-        <h2>Todo lo que incluye</h2>
-        <p>Puedes activar o ocultar cada sección desde Ajustes para dejar la app a tu medida.</p>
+        <h2>Pensada para usarse a gusto</h2>
+        <p>Todo lo que podéis compartir cada día, explicado sin rodeos y adaptado a vuestro ritmo.</p>
       </div>
 
       <div class="features">
-        <div class="feat">
-          <h3>Pareja y amistad</h3>
-          <p>Ten varios espacios 1-a-1 independientes: uno para tu pareja y otro para tu mejor amistad, cada uno con sus propios datos.</p>
+        <div class="feat reveal" style="transition-delay:0ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Conexión</div>
+          <h3>Espacios 1-a-1 para pareja o amistad</h3>
+          <p>Crea un espacio privado con tu pareja y otro independiente con tu mejor amistad. Solo necesitáis un código de 8 caracteres para uniros y cambiar de espacio al instante.</p>
         </div>
-        <div class="feat">
-          <h3>Notas, fotos y dibujos</h3>
-          <p>Envía notas rápidas que duran 24 horas con texto, foto o dibujo a mano alzada, además de dedicar canciones.</p>
+        <div class="feat reveal" style="transition-delay:60ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Día a día</div>
+          <h3>Notas de 24 h, fotos y dibujos</h3>
+          <p>Deja notas rápidas que desaparecen al día siguiente: escribe un mensaje, responde al suyo, comparte una foto o haz un dibujo a mano alzada.</p>
         </div>
-        <div class="feat">
-          <h3>Pregunta del día</h3>
-          <p>Una pregunta diaria cuya respuesta permanece oculta hasta que ambos contestáis, guardando vuestro historial.</p>
+        <div class="feat reveal" style="transition-delay:120ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Música</div>
+          <h3>Canciones dedicadas</h3>
+          <p>Pega un enlace de YouTube Music con una dedicatoria para que aparezca con su portada y título, lista para escuchar cuando os apetezca.</p>
         </div>
-        <div class="feat">
-          <h3>Deseos sorpresa</h3>
-          <p>Reserva en secreto lo que quieres regalar con «Se lo regalo yo»: la otra persona nunca verá quién lo reservó.</p>
+        <div class="feat reveal" style="transition-delay:180ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Conversación</div>
+          <h3>Pregunta del día e historial</h3>
+          <p>Cada día tendréis una pregunta nueva. La respuesta de la otra persona permanece oculta hasta que tú contestes, y todo queda guardado en vuestro historial.</p>
         </div>
-        <div class="feat">
-          <h3>8 temas de color</h3>
-          <p>Elige entre modo claro, oscuro o sistema, y 8 paletas de acento con degradados personalizados.</p>
+        <div class="feat reveal" style="transition-delay:240ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Memoria</div>
+          <h3>Calendario y álbum de recuerdos</h3>
+          <p>Anota cumpleaños, aniversarios y eventos, mira vuestro día 22 destacado cada mes y guarda fotos con fecha en vuestro álbum compartido.</p>
         </div>
-        <div class="feat">
-          <h3>Privacidad real</h3>
-          <p>Sin anuncios, bloqueo automático con huella o PIN del móvil y borrado permanente de cuenta o espacio cuando quieras.</p>
+        <div class="feat reveal" style="transition-delay:300ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Regalos</div>
+          <h3>Deseos en modo sorpresa</h3>
+          <p>Apunta lo que te gustaría tener y consulta la lista de la otra persona. Si marcas «Se lo regalo yo», solo tú verás la reserva para mantener la sorpresa.</p>
+        </div>
+        <div class="feat reveal" style="transition-delay:360ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Ocio</div>
+          <h3>Planes, sorteo al azar y retos</h3>
+          <p>Guardad ideas para hacer juntos, dejad que la app elija un plan al azar cuando estéis indecisos y lanzaos retos con fecha límite y premio.</p>
+        </div>
+        <div class="feat reveal" style="transition-delay:420ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Cercanía</div>
+          <h3>Ánimo, ubicación y ficha de perfil</h3>
+          <p>Enseña cómo te sientes hoy, activa la ubicación solo si quieres compartirla y ten siempre a mano sus tallas, alergias, gustos y café favorito.</p>
+        </div>
+        <div class="feat reveal" style="transition-delay:480ms;">
+          <div class="feat-tag"><span class="feat-dot"></span>Control</div>
+          <h3>A tu estilo y bajo llave</h3>
+          <p>Elige modo claro u oscuro, 8 paletas de color, oculta las pestañas que no necesites, protege la app con huella o PIN y borra tus datos cuando quieras.</p>
         </div>
       </div>
     </section>
