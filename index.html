@@ -271,6 +271,36 @@
       font-weight: 600;
     }
 
+    .dots-bar {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .dot-btn {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: var(--line);
+      cursor: pointer;
+      transition: width .3s cubic-bezier(.22,1,.36,1), background .3s ease;
+    }
+    .dot-btn.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+    }
+    .swipe-hint {
+      display: none;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      letter-spacing: 0.2px;
+    }
+
     .carousel-wrap {
       position: relative;
       display: flex;
@@ -710,9 +740,10 @@
       .journey-num { width: 34px; height: 34px; font-size: 14px; margin-bottom: 8px; }
       .journey-step h3 { font-size: 12.5px; line-height: 1.25; margin-bottom: 4px; }
       .journey-step p { font-size: 11px; line-height: 1.35; }
-      .tabs-bar { gap: 6px; margin-bottom: 20px; }
-      .tab-btn { padding: 7px 13px; font-size: 12.5px; }
-      .carousel-wrap { min-height: 550px; }
+      .tabs-bar { display: none; }
+      .dots-bar { display: flex; }
+      .swipe-hint { display: block; }
+      .carousel-wrap { min-height: 545px; }
       .phone-frame { width: min(286px, calc(100vw - 56px)); height: 536px; }
       .phone-frame.is-left { transform: translateX(-165px) scale(0.8) rotate(-3deg); opacity: 0.34; pointer-events: auto; }
       .phone-frame.is-right { transform: translateX(165px) scale(0.8) rotate(3deg); opacity: 0.34; pointer-events: auto; }
@@ -1010,6 +1041,16 @@
         </div>
       </div>
 
+      <div class="dots-bar" id="screenDots" aria-label="Pantallas">
+        <button class="dot-btn" data-index="0" aria-label="Acceso"></button>
+        <button class="dot-btn active" data-index="1" aria-label="Inicio"></button>
+        <button class="dot-btn" data-index="2" aria-label="Calendario"></button>
+        <button class="dot-btn" data-index="3" aria-label="Deseos"></button>
+        <button class="dot-btn" data-index="4" aria-label="Planes"></button>
+        <button class="dot-btn" data-index="5" aria-label="Perfil"></button>
+      </div>
+      <div class="swipe-hint">← Desliza para ver las pantallas →</div>
+
       <div class="stage-caption" id="stageCaption">
         <h3 class="serif">Inicio y dial 222</h3>
         <p>Vuestro contador de tiempo juntos, estado de ánimo en tiempo real, pregunta diaria y notas efímeras de 24 horas.</p>
@@ -1081,6 +1122,7 @@
     (function () {
       const phones = Array.from(document.querySelectorAll('.phone-frame'));
       const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const dots = Array.from(document.querySelectorAll('.dot-btn'));
       const caption = document.getElementById('stageCaption');
       const showcase = document.getElementById('showcase');
       const total = phones.length;
@@ -1104,6 +1146,7 @@
           el.classList.add(posClass(offset));
         });
         tabs.forEach((b, i) => b.classList.toggle('active', i === next));
+        dots.forEach((b, i) => b.classList.toggle('active', i === next));
         const active = phones[next];
         const pills = (active.dataset.pills || '').split('|').filter(Boolean)
           .map((p) => `<span class="stage-pill">${p}</span>`).join('');
@@ -1124,7 +1167,7 @@
         timer = null;
       }
 
-      tabs.forEach((btn) => {
+      [...tabs, ...dots].forEach((btn) => {
         btn.addEventListener('click', () => {
           show(Number(btn.dataset.index));
           startAuto();
