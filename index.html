@@ -4,6 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>222</title>
+  <meta name="description" content="222 es un espacio privado compartido para dos: notas de 24 horas, recuerdos, calendario, deseos sorpresa, planes y canciones dedicadas." />
+  <meta name="theme-color" content="#0F090D" />
+  <meta property="og:title" content="222 — Un espacio privado para dos" />
+  <meta property="og:description" content="Notas de 24 horas, recuerdos, calendario compartido, deseos sorpresa y canciones dedicadas." />
+  <meta property="og:image" content="https://app222.es/icon.png" />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -282,7 +288,8 @@
       padding: 11px;
       position: absolute;
       cursor: pointer;
-      transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease, filter .55s ease, border-color .4s ease;
+      will-change: transform, opacity;
+      transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease, border-color .4s ease;
       box-shadow: 0 24px 60px rgba(0,0,0,0.45);
     }
     .phone-frame.is-center {
@@ -695,6 +702,9 @@
       .features { grid-template-columns: 1fr; gap: 18px; }
       .phone-frame.is-left, .phone-frame.is-right { opacity: 0; pointer-events: none; }
       .nav-links a:not(.nav-cta) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -1112,6 +1122,18 @@
 
       showcase.addEventListener('mouseenter', stopAuto);
       showcase.addEventListener('mouseleave', startAuto);
+
+      let touchX = 0;
+      showcase.addEventListener('touchstart', (e) => {
+        touchX = e.changedTouches[0].clientX;
+        stopAuto();
+      }, { passive: true });
+      showcase.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) show(dx < 0 ? current + 1 : current - 1);
+        startAuto();
+      }, { passive: true });
+
       show(1);
       startAuto();
 
