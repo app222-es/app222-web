@@ -3,40 +3,528 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>222 — Espacio privado para dos</title>
+  <title>222 — Vuestro espacio privado</title>
   <link rel="icon" href="/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0F090D; color: #F5EAEF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 24px; box-sizing: border-box; }
-    main { max-width: 440px; width: 100%; background: #180F15; border: 1px solid #38242F; border-radius: 22px; padding: 36px 28px; text-align: center; }
-    img { width: 58px; height: 58px; margin-bottom: 14px; }
-    h1 { margin: 0 0 8px; font-size: 28px; font-weight: 500; letter-spacing: 1px; }
-    .sub { margin: 0 0 24px; color: #A8919C; font-size: 14px; line-height: 1.55; }
-    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 26px; }
-    .chip { font-size: 12px; color: #F5EAEF; background: #0F090D; border: 1px solid #38242F; border-radius: 999px; padding: 6px 12px; }
-    .btn { display: inline-block; width: 100%; box-sizing: border-box; padding: 13px 22px; background: #F26484; color: #0F090D; text-decoration: none; border-radius: 14px; font-size: 14px; font-weight: 600; }
-    .nota { margin: 10px 0 0; font-size: 12px; color: #A8919C; }
-    footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid #38242F; display: flex; justify-content: center; gap: 20px; }
-    footer a { color: #A8919C; font-size: 12.5px; text-decoration: none; }
-    footer a:hover { color: #F5EAEF; }
+    :root {
+      --bg: #0F090D;
+      --card: rgba(24, 15, 21, 0.88);
+      --card-solid: #180F15;
+      --ink: #F5EAEF;
+      --muted: #A8919C;
+      --line: #38242F;
+      --accent: #F26484;
+      --accent2: #F78163;
+      --accent3: #FFA04D;
+      --sage: #84C3A5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(242, 100, 132, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(255, 160, 77, 0.10), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(132, 195, 165, 0.08), transparent 45%);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 9, 13, 0.72);
+      border-bottom: 1px solid rgba(56, 36, 47, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 24px; height: 24px; }
+    .brand span { font-size: 22px; letter-spacing: 0.5px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      color: var(--ink) !important;
+      font-weight: 500;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 74px 0 56px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 24px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+    }
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 700px;
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.1;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 auto 32px;
+      max-width: 540px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 300;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+      color: #0F090D;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: transform .15s, opacity .15s;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14.5px;
+      transition: border-color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; margin-bottom: 38px; }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 34px); font-weight: 400; }
+    .sec-head p { margin: 0 auto; max-width: 520px; color: var(--muted); font-size: 14.5px; }
+
+    /* Phone mockups (capturas de la app) */
+    .phones {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .phone {
+      background: #120B10;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-screen {
+      background: var(--bg);
+      border: 1px solid rgba(56, 36, 47, 0.7);
+      border-radius: 22px;
+      padding: 16px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(56, 36, 47, 0.6);
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mini-card {
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .mini-label {
+      font-size: 10px;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .mood-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mood-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0F090D;
+      flex-shrink: 0;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .cal-day {
+      padding: 5px 0;
+      border-radius: 8px;
+      position: relative;
+    }
+    .cal-day.mark { color: var(--ink); border: 1px solid var(--line); background: var(--card); }
+    .cal-day.star { background: rgba(242, 100, 132, 0.16); border: 1px solid var(--accent); color: var(--ink); }
+    .wish-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .tag-secret {
+      font-size: 10.5px;
+      color: var(--sage);
+      border: 1px solid rgba(132, 195, 165, 0.4);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .phone-caption {
+      text-align: center;
+      padding: 12px 6px 2px;
+    }
+    .phone-caption strong { display: block; font-size: 14.5px; font-weight: 500; margin-bottom: 3px; }
+    .phone-caption span { font-size: 12.5px; color: var(--muted); }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .feat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .feat h3 { margin: 0 0 8px; font-size: 17px; font-weight: 500; }
+    .feat p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 300; }
+
+    /* Download & Contact */
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 42px 26px;
+      text-align: center;
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 32px); font-weight: 400; }
+    .cta-box p { margin: 0 auto 24px; max-width: 460px; color: var(--muted); font-size: 14.5px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 40px;
+      margin-top: 24px;
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+    .foot a:hover { border-color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .phones { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+      .features { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <img src="/icon.png" alt="222" />
-    <h1>222</h1>
-    <p class="sub">Un espacio privado compartido para dos. Guarda recuerdos, notas, planes, deseos y fechas especiales sin ruido.</p>
-    <div class="chips">
-      <span class="chip">Notas y recuerdos</span>
-      <span class="chip">Calendario</span>
-      <span class="chip">Deseos y planes</span>
-      <span class="chip">Pareja o amistad</span>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">
+        <img src="/icon.png" alt="222" />
+        <span class="serif">222</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#capturas">La app</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-cta" href="#descargar">Descargar</a>
+      </nav>
     </div>
-    <a class="btn" href="https://github.com/yoakeyinn/app222-web/releases/latest">Descargar para Android (APK)</a>
-    <p class="nota">Disponible cuando subas la primera release en GitHub.</p>
-    <footer>
-      <a href="/soporte">Soporte</a>
-      <a href="/privacidad">Privacidad</a>
-    </footer>
+  </header>
+
+  <main id="inicio" class="wrap">
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Privado · Para pareja o amistad</span>
+      </div>
+      <h1>Un lugar propio para <span class="serif">cuidar lo vuestro</span></h1>
+      <p>Notas de 24 horas, recuerdos, calendario compartido, deseos sorpresa y canciones dedicadas. Todo en una app minimalista diseñada solo para dos.</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://github.com/yoakeyinn/app222-web/releases/latest">Descargar para Android</a>
+        <a class="btn-ghost" href="#capturas">Ver cómo es</a>
+      </div>
+    </section>
+
+    <section id="capturas">
+      <div class="sec-head">
+        <h2>Así se siente por dentro</h2>
+        <p>Sin feeds públicos ni notificaciones innecesarias. Solo vosotros dos y lo que decidís compartir.</p>
+      </div>
+
+      <div class="phones">
+        <!-- Captura 1: Inicio -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span class="serif" style="font-size:17px;">Alba</span>
+              <span class="pill">♥ Juan</span>
+            </div>
+            <div class="mood-row">
+              <div class="mood-box">
+                <div class="avatar" style="background:linear-gradient(135deg,#F26484,#FFA04D);">A</div>
+                <div>
+                  <div style="font-size:12px;font-weight:500;">Alba</div>
+                  <div style="font-size:10.5px;color:var(--muted);">Con ganas de verte</div>
+                </div>
+              </div>
+              <div class="mood-box">
+                <div class="avatar" style="background:#84C3A5;">J</div>
+                <div>
+                  <div style="font-size:12px;font-weight:500;">Juan</div>
+                  <div style="font-size:10.5px;color:var(--muted);">Pensando en ti</div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Pregunta del día</div>
+              <div class="serif" style="font-size:14.5px;line-height:1.4;">¿Qué pequeño plan te apetecería improvisar este finde?</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Nota · 24 h</div>
+              <div style="font-size:12.5px;color:var(--ink);">«Te he dejado café hecho antes de salir.»</div>
+            </div>
+          </div>
+          <div class="phone-caption">
+            <strong>Inicio y ánimo diario</strong>
+            <span>Pregunta del día, notas efímeras y estado en tiempo real.</span>
+          </div>
+        </div>
+
+        <!-- Captura 2: Calendario y Recuerdos -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span class="serif" style="font-size:17px;">Calendario</span>
+              <span class="pill">Mes · Recuerdos</span>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Diciembre</div>
+              <div class="cal-grid" style="margin-bottom:6px;font-size:10px;">
+                <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div class="cal-grid">
+                <span class="cal-day">14</span>
+                <span class="cal-day mark">15</span>
+                <span class="cal-day">16</span>
+                <span class="cal-day">17</span>
+                <span class="cal-day mark">18</span>
+                <span class="cal-day">19</span>
+                <span class="cal-day">20</span>
+                <span class="cal-day">21</span>
+                <span class="cal-day star">22 ★</span>
+                <span class="cal-day">23</span>
+                <span class="cal-day">24</span>
+                <span class="cal-day mark">25</span>
+                <span class="cal-day">26</span>
+                <span class="cal-day">27</span>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Próximo · Día 22</div>
+              <div style="font-size:12.5px;">Aniversario · Cena en el centro</div>
+            </div>
+          </div>
+          <div class="phone-caption">
+            <strong>Calendario y recuerdos</strong>
+            <span>Fechas señaladas, eventos y álbum compartido.</span>
+          </div>
+        </div>
+
+        <!-- Captura 3: Deseos y Planes -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span class="serif" style="font-size:17px;">Deseos</span>
+              <span class="pill">Míos · Suyos · Juntos</span>
+            </div>
+            <div class="mini-card" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="mini-label" style="margin-bottom:0;">Lista de Juan</div>
+              <div class="wish-item">
+                <span>Libro de fotografía</span>
+                <span class="tag-secret">Se lo regalo yo</span>
+              </div>
+              <div class="wish-item">
+                <span>Vinilo edición especial</span>
+                <span style="font-size:11px;color:var(--muted);">Libre</span>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Plan al azar</div>
+              <div class="serif" style="font-size:14px;">Ruta en coche al atardecer</div>
+            </div>
+          </div>
+          <div class="phone-caption">
+            <strong>Deseos sorpresa y planes</strong>
+            <span>Reserva regalos en secreto y sortea planes juntos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="funciones">
+      <div class="sec-head">
+        <h2>Pensada para usarse a gusto</h2>
+        <p>Cada detalle está cuidado para que compartir el día a día sea sencillo, íntimo y rápido.</p>
+      </div>
+
+      <div class="features">
+        <div class="feat">
+          <h3>Espacios separados 1-a-1</h3>
+          <p>Crea un espacio para tu pareja o uno distinto para tu mejor amistad. Solo necesitáis un código de 8 caracteres para vincularos.</p>
+        </div>
+        <div class="feat">
+          <h3>Canciones y notas con detalle</h3>
+          <p>Dedica canciones, envía notas de 24 horas con texto, foto o dibujo a mano y responde a la pregunta diaria para guardar vuestro historial.</p>
+        </div>
+        <div class="feat">
+          <h3>Modo sorpresa en deseos</h3>
+          <p>Marca «Se lo regalo yo» en cualquier deseo de la otra persona: solo tú verás la reserva para no estropear la sorpresa.</p>
+        </div>
+        <div class="feat">
+          <h3>Privacidad bajo tu control</h3>
+          <p>Bloqueo con huella o PIN del móvil, sin publicidad ni terceros, y posibilidad de cerrar el espacio o eliminar la cuenta en cualquier momento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="descargar">
+      <div class="cta-box">
+        <h2>Empieza vuestro espacio en <span class="serif">222</span></h2>
+        <p>Descarga la aplicación para Android, crea tu cuenta y comparte el código de invitación con esa persona.</p>
+        <a class="btn-primary" href="https://github.com/yoakeyinn/app222-web/releases/latest">Descargar APK para Android</a>
+      </div>
+    </section>
   </main>
+
+  <footer id="contacto">
+    <div class="wrap foot">
+      <span>222 · Un espacio privado para dos</span>
+      <span>Contacto: <a href="mailto:app222admin@gmail.com">app222admin@gmail.com</a></span>
+    </div>
+  </footer>
 </body>
 </html>
