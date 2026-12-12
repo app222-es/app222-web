@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi cuenta — 222</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F090D;
+      --card: rgba(24, 15, 21, 0.88);
+      --card-solid: #180F15;
+      --ink: #F5EAEF;
+      --muted: #A8919C;
+      --line: #38242F;
+      --accent: #F26484;
+      --accent2: #F78163;
+      --accent3: #FFA04D;
+      --sage: #84C3A5;
+      --danger: #E05263;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(242, 100, 132, 0.17), transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(255, 160, 77, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(132, 195, 165, 0.08), transparent 46%);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(15, 9, 13, 0.72);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 100, 132, 0.35), rgba(255, 160, 77, 0.3), transparent);
+    }
+    .nav {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 2vw, 28px);
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(242, 100, 132, 0.35));
+      transition: transform .4s ease;
+    }
+    .brand:hover img { transform: rotate(16deg) scale(1.06); }
+    .brand span { font-size: clamp(15px, 1.5vw, 17px); font-weight: 500; letter-spacing: 0.1px; }
+    .back {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      color: var(--ink);
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .back:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(242, 100, 132, 0.16); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 32px) 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Editorial login layout */
+    .login-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+      animation: fadeUp .55s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(24, 15, 21, 0.8);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+    .login-copy h1 {
+      margin: 0 0 14px;
+      font-size: clamp(32px, 4.4vw, 46px);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .grad-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .login-copy .lead {
+      margin: 0 0 26px;
+      max-width: 460px;
+      font-size: 15.5px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .perks {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .perks li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .perks li span.spark {
+      color: var(--accent);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .panel-halo {
+      position: relative;
+    }
+    .panel-halo::before {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      border-radius: 36px;
+      background:
+        radial-gradient(circle at 26% 22%, rgba(242, 100, 132, 0.24), transparent 56%),
+        radial-gradient(circle at 80% 82%, rgba(255, 160, 77, 0.18), transparent 56%);
+      filter: blur(28px);
+      opacity: 0.85;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 34px); font-weight: 500; letter-spacing: -0.02em; }
+    .lead { margin: 0 0 28px; font-size: 15px; color: var(--muted); }
+
+    .account-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 24px 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .account-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent3), transparent);
+      opacity: 0.65;
+    }
+    .account-id {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .avatar-lg {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+      color: #0F090D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 600;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(242, 100, 132, 0.25);
+    }
+    .account-hero h1 { margin: 0 0 2px; font-size: clamp(24px, 3.2vw, 30px); font-weight: 400; }
+    .account-hero .lead { margin: 0; font-size: 14px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .panel {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 28px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+    }
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent3), transparent);
+      opacity: 0.55;
+    }
+    .panel::after {
+      content: '✦';
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .panel.danger-zone::before {
+      background: linear-gradient(90deg, transparent, var(--danger), transparent);
+    }
+    .panel.full { grid-column: 1 / -1; }
+    .panel h2 { margin: 0 0 8px; font-size: 19px; font-weight: 500; color: var(--ink); }
+    .panel p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+    .panel-title-sm { font-size: 12px; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+
+    label { display: block; font-size: 13px; color: var(--muted); margin: 16px 0 6px; }
+    label:first-of-type { margin-top: 0; }
+    .input-wrap { position: relative; }
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 9, 13, 0.85);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(242, 100, 132, 0.14);
+    }
+    input::placeholder {
+      color: rgba(168, 145, 156, 0.36);
+      opacity: 1;
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px;
+      cursor: pointer;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color .2s ease;
+    }
+    .toggle-pass svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+    .toggle-pass:hover { color: var(--ink); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-block { width: 100%; margin-top: 22px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
+      background-origin: border-box;
+      background-clip: border-box;
+      background-repeat: no-repeat;
+      color: #0F090D;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(242, 100, 132, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.94; }
+    .btn-ghost { background: var(--card-solid); border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 0 18px rgba(242, 100, 132, 0.14); }
+    .btn-danger { background: transparent; border-color: rgba(224, 82, 99, 0.5); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { border-color: var(--danger); background: rgba(224, 82, 99, 0.08); }
+
+    .msg {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 9, 13, 0.78);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .msg.error { border-color: rgba(224, 82, 99, 0.6); color: #F5A3AE; }
+
+    .spaces { list-style: none; padding: 0; margin: 12px 0 0; }
+    .spaces li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      margin-top: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(15, 9, 13, 0.6);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .space-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .space-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .space-dot.is-friend { background: var(--sage); }
+    .spaces li span:last-child { color: var(--muted); font-size: 12.5px; }
+
+    @media (max-width: 860px) {
+      .login-stage { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 28px; }
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .panel { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/">
+        <img src="/icon.png" alt="222" />
+        <span>Espacios Compartidos</span>
+      </a>
+      <a class="back" href="/">← Volver a 222</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="loginView" class="login-stage">
+      <div class="login-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Portal privado</span>
+        </div>
+        <h1>Tu cuenta y tus datos, <span class="serif grad-text">bajo tu control</span></h1>
+        <p class="lead">Accede con tu usuario o correo de 222 para ver tus espacios activos, descargar una copia completa en JSON o eliminar tu cuenta cuando quieras.</p>
+        <ul class="perks">
+          <li><span class="spark" aria-hidden="true">✦</span>Consulta tus espacios de pareja o amistad</li>
+          <li><span class="spark" aria-hidden="true">✦</span>Exporta todos tus datos en un clic</li>
+          <li><span class="spark" aria-hidden="true">✦</span>Borrado permanente sin rodeos</li>
+        </ul>
+      </div>
+
+      <div class="panel-halo">
+        <div class="panel">
+          <div class="panel-title-sm">Iniciar sesión</div>
+          <form id="loginForm">
+            <label for="identificador">Usuario o correo</label>
+            <input id="identificador" name="identificador" type="text" autocomplete="username" placeholder="correo@example.es" required />
+            <label for="clave">Contraseña</label>
+            <div class="input-wrap">
+              <input id="clave" name="clave" type="password" autocomplete="current-password" style="padding-right: 46px;" required />
+              <button type="button" class="toggle-pass" id="toggleClave" aria-label="Mostrar contraseña">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Entrar en 222</button>
+          </form>
+          <div class="msg" id="loginMsg" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="accountView" hidden>
+      <div class="account-hero">
+        <div class="account-id">
+          <div class="avatar-lg" id="accountAvatar">2</div>
+          <div>
+            <h1 class="serif" id="accountTitle">Tu cuenta</h1>
+            <p class="lead" id="accountSubtitle">Cargando tus datos…</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost" type="button" id="logoutBtn">Cerrar sesión</button>
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Tus espacios</h2>
+          <p id="spacesSummary">Cargando espacios…</p>
+          <ul class="spaces" id="spacesList"></ul>
+        </div>
+
+        <div class="panel">
+          <h2>Tus datos</h2>
+          <p>Descarga una copia en JSON con tu perfil, tu usuario y todo el contenido de tus espacios.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" id="downloadBtn">Descargar mis datos (.json)</button>
+          </div>
+        </div>
+
+        <div class="panel full danger-zone">
+          <h2>Eliminar mi cuenta</h2>
+          <p>Se cierran todos tus espacios y se borran de forma permanente tu usuario y todo lo compartido. No se puede deshacer.</p>
+          <label for="confirmDelete">Escribe <strong>ELIMINAR</strong> para confirmar</label>
+          <div class="btn-row" style="align-items: center;">
+            <input id="confirmDelete" type="text" placeholder="ELIMINAR" autocomplete="off" style="max-width: 240px;" />
+            <button class="btn btn-danger" type="button" id="deleteBtn">Eliminar mi cuenta</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="msg" id="accountMsg" hidden></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://pnfcdpjqjdgvvrwzhbcs.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_1nTAGcvSrWicXz-6RNW13Q_07-7BVWq';
+      const cliente = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const loginView = document.getElementById('loginView');
+      const accountView = document.getElementById('accountView');
+      const loginForm = document.getElementById('loginForm');
+      const loginBtn = document.getElementById('loginBtn');
+      const loginMsg = document.getElementById('loginMsg');
+      const accountMsg = document.getElementById('accountMsg');
+      const accountTitle = document.getElementById('accountTitle');
+      const accountSubtitle = document.getElementById('accountSubtitle');
+      const accountAvatar = document.getElementById('accountAvatar');
+      const toggleClave = document.getElementById('toggleClave');
+      const claveInput = document.getElementById('clave');
+      const spacesSummary = document.getElementById('spacesSummary');
+      const spacesList = document.getElementById('spacesList');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const deleteBtn = document.getElementById('deleteBtn');
+      const confirmDelete = document.getElementById('confirmDelete');
+
+      let cacheExport = null;
+
+      function mostrarMsg(el, texto, esError) {
+        el.textContent = texto;
+        el.classList.toggle('error', Boolean(esError));
+        el.hidden = !texto;
+      }
+
+      function errorEnEspanol(err, defecto) {
+        const msg = String(err?.message || err || '').toLowerCase();
+        if (msg.includes('failed to fetch') || msg.includes('networkerror') || msg.includes('load failed')) {
+          return 'No se pudo conectar con el servidor. Revisa tu conexión o inténtalo de nuevo.';
+        }
+        if (msg.includes('invalid login credentials') || msg.includes('incorrectos')) {
+          return 'Usuario o contraseña incorrectos.';
+        }
+        if (msg.includes('email not confirmed')) {
+          return 'Tu correo aún no está confirmado.';
+        }
+        if (msg.includes('demasiados intentos') || msg.includes('too many requests')) {
+          return 'Demasiados intentos. Espera un momento y vuelve a probar.';
+        }
+        if (msg.includes('datos no válidos')) {
+          return 'Revisa el usuario y la contraseña.';
+        }
+        return defecto || 'Ha ocurrido un error. Inténtalo de nuevo.';
+      }
+
+      function actualizarRuta(nombreUsuario) {
+        const ruta = nombreUsuario ? `/cuenta/${encodeURIComponent(nombreUsuario)}` : '/cuenta/';
+        if (window.location.pathname !== ruta) {
+          window.history.replaceState(null, '', ruta);
+        }
+        document.title = nombreUsuario ? `@${nombreUsuario} — 222` : 'Mi cuenta — 222';
+      }
+
+      async function cargarCuenta() {
+        const { data: { user } } = await cliente.auth.getUser();
+        if (!user) {
+          loginView.hidden = false;
+          accountView.hidden = true;
+          actualizarRuta('');
+          return;
+        }
+        loginView.hidden = true;
+        accountView.hidden = false;
+
+        const [{ data: usuario }, { data: miembros }, { data: espacios }] = await Promise.all([
+          cliente.from('usuarios').select('usuario').eq('usuario_id', user.id).maybeSingle(),
+          cliente.from('miembros').select('espacio_id, lado, unido').eq('usuario_id', user.id),
+          cliente.from('espacios').select('id, tipo, codigo, datos, creado'),
+        ]);
+
+        const nombreUsuario = usuario?.usuario || '';
+        actualizarRuta(nombreUsuario);
+
+        accountTitle.textContent = nombreUsuario ? `@${nombreUsuario}` : 'Tu cuenta';
+        accountSubtitle.textContent = user.email || user.id;
+        const inicial = (nombreUsuario || user.email || '2').trim().charAt(0).toUpperCase();
+        accountAvatar.textContent = inicial || '2';
+
+        const lista = espacios || [];
+        spacesSummary.textContent = lista.length
+          ? `Tienes ${lista.length} ${lista.length === 1 ? 'espacio activo' : 'espacios activos'}.`
+          : 'Todavía no tienes ningún espacio compartido.';
+
+        spacesList.innerHTML = '';
+        lista.forEach((esp) => {
+          const li = document.createElement('li');
+          const fecha = esp.creado ? new Date(esp.creado).toLocaleDateString('es-ES') : '';
+          const esAmistad = esp.tipo === 'amistad';
+          li.innerHTML = `<span class="space-tag"><span class="space-dot${esAmistad ? ' is-friend' : ''}"></span>Espacio de ${esAmistad ? 'amistad' : 'pareja'}</span><span>${fecha}</span>`;
+          spacesList.appendChild(li);
+        });
+
+        cacheExport = {
+          exportadoEn: new Date().toISOString(),
+          cuenta: { id: user.id, correo: user.email, creado: user.created_at },
+          usuario: nombreUsuario || null,
+          miembros: miembros || [],
+          espacios: lista,
+        };
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        mostrarMsg(loginMsg, '', false);
+        const identificador = document.getElementById('identificador').value.trim();
+        const clave = document.getElementById('clave').value;
+        if (!identificador || !clave) return;
+
+        loginBtn.disabled = true;
+        try {
+          let sesion = null;
+          try {
+            const resp = await fetch(`${SUPABASE_URL}/functions/v1/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+              body: JSON.stringify({ identificador, clave }),
+            });
+            const cuerpo = await resp.json();
+            if (!resp.ok) throw new Error(cuerpo.error || 'Usuario o contraseña incorrectos');
+            sesion = cuerpo.session;
+          } catch (err) {
+            if (identificador.includes('@')) {
+              const { data, error } = await cliente.auth.signInWithPassword({ email: identificador, password: clave });
+              if (error) throw new Error('Usuario o contraseña incorrectos');
+              sesion = data.session;
+            } else {
+              throw err;
+            }
+          }
+          if (sesion) await cliente.auth.setSession({ access_token: sesion.access_token, refresh_token: sesion.refresh_token });
+          await cargarCuenta();
+        } catch (err) {
+          mostrarMsg(loginMsg, errorEnEspanol(err, 'No se pudo iniciar sesión. Inténtalo de nuevo.'), true);
+        } finally {
+          loginBtn.disabled = false;
+        }
+      });
+
+      downloadBtn.addEventListener('click', async () => {
+        mostrarMsg(accountMsg, '', false);
+        if (!cacheExport) await cargarCuenta();
+        if (!cacheExport) return;
+        const json = JSON.stringify(cacheExport, null, 2);
+        const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `222-datos-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        mostrarMsg(accountMsg, 'Archivo JSON descargado.', false);
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await cliente.auth.signOut({ scope: 'local' });
+        cacheExport = null;
+        mostrarMsg(accountMsg, '', false);
+        await cargarCuenta();
+      });
+
+      deleteBtn.addEventListener('click', async () => {
+        mostrarMsg(accountMsg, '', false);
+        if (confirmDelete.value.trim().toUpperCase() !== 'ELIMINAR') {
+          mostrarMsg(accountMsg, 'Escribe ELIMINAR para confirmar el borrado permanente.', true);
+          return;
+        }
+        deleteBtn.disabled = true;
+        try {
+          const { error } = await cliente.rpc('eliminar_cuenta');
+          if (error) throw error;
+          await cliente.auth.signOut({ scope: 'local' });
+          cacheExport = null;
+          confirmDelete.value = '';
+          await cargarCuenta();
+          mostrarMsg(loginMsg, 'Tu cuenta y todos tus datos han sido eliminados.', false);
+        } catch (err) {
+          mostrarMsg(accountMsg, errorEnEspanol(err, 'No se pudo eliminar la cuenta. Inténtalo de nuevo.'), true);
+        } finally {
+          deleteBtn.disabled = false;
+        }
+      });
+
+      if (toggleClave && claveInput) {
+        const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>';
+        const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></svg>';
+        toggleClave.addEventListener('click', () => {
+          const mostrar = claveInput.type === 'password';
+          claveInput.type = mostrar ? 'text' : 'password';
+          toggleClave.innerHTML = mostrar ? EYE_OFF : EYE_OPEN;
+          toggleClave.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        });
+      }
+
+      cargarCuenta();
+    })();
+  </script>
+</body>
+</html>

@@ -92,7 +92,7 @@
       transition: transform .4s ease;
     }
     .brand:hover img { transform: rotate(18deg) scale(1.06); }
-    .brand span { font-size: clamp(18px, 2.2vw, 22px); letter-spacing: 0.4px; }
+    .brand span { font-size: clamp(15px, 1.5vw, 17px); font-weight: 500; letter-spacing: 0.1px; }
     .nav-links { display: flex; align-items: center; gap: 26px; }
     .nav-links a {
       position: relative;
@@ -101,7 +101,7 @@
       font-size: 13.5px;
       transition: color .25s ease;
     }
-    .nav-links a:not(.nav-cta)::after {
+    .nav-links a:not(.nav-cta):not(.nav-account)::after {
       content: '';
       position: absolute;
       left: 0;
@@ -125,6 +125,22 @@
       transition: border-color .25s ease, box-shadow .25s ease !important;
     }
     .nav-cta:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(242, 100, 132, 0.22);
+    }
+    .nav-account {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      color: var(--ink) !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .nav-account:hover {
       border-color: var(--accent);
       box-shadow: 0 0 20px rgba(242, 100, 132, 0.22);
     }
@@ -740,6 +756,7 @@
       color: var(--muted);
       font: inherit;
       font-size: 13.5px;
+      text-decoration: none;
       cursor: pointer;
       transition: border-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
     }
@@ -847,7 +864,7 @@
       .cta-halo::before { inset: -12px; }
       .cta-box { padding: 38px 20px; }
       .foot { flex-direction: column; justify-content: center; text-align: center; gap: 14px; }
-      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-links a:not(.nav-cta):not(.nav-account) { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
@@ -857,15 +874,21 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#inicio">
+      <a class="brand" href="/">
         <img src="/icon.png" alt="222" />
-        <span class="serif">Espacios compartidos</span>
+        <span>Espacios Compartidos</span>
       </a>
       <nav class="nav-links">
         <a href="#app">La app</a>
         <a href="#funciones">Funciones</a>
         <a href="#contacto">Contacto</a>
         <a class="nav-cta" href="#descargar">Descargar</a>
+        <a class="nav-account" href="/cuenta" aria-label="Mi cuenta" title="Mi cuenta">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </a>
       </nav>
     </div>
   </header>
@@ -1210,7 +1233,7 @@
       </div>
       <div class="foot-actions">
         <button type="button" class="foot-link" id="openPrivacy">Privacidad</button>
-        <a class="foot-mail" href="mailto:app222admin@gmail.com">✉ app222admin@gmail.com</a>
+        <a class="foot-mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">✉ app222admin@gmail.com</a>
       </div>
     </div>
   </footer>
@@ -1256,10 +1279,10 @@
         </ul>
 
         <h3>5. Tus derechos</h3>
-        <p>Puedes pedir acceso, rectificación, supresión, portabilidad u oposición sobre tus datos escribiendo a <a href="mailto:app222admin@gmail.com">app222admin@gmail.com</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
+        <p>Puedes pedir acceso, rectificación, supresión, portabilidad u oposición sobre tus datos escribiendo a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">app222admin@gmail.com</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">aepd.es</a>).</p>
 
         <h3>6. Contacto</h3>
-        <p>Para cualquier consulta sobre privacidad, escribe a <a href="mailto:app222admin@gmail.com">app222admin@gmail.com</a>.</p>
+        <p>Para cualquier consulta sobre privacidad, escribe a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">app222admin@gmail.com</a>.</p>
       </div>
     </div>
   </div>
@@ -1426,6 +1449,17 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !privacyModal.hidden) togglePrivacy(false);
       });
+
+      const brandLink = document.querySelector('header .brand');
+      if (brandLink) {
+        brandLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (window.location.hash) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        });
+      }
     })();
   </script>
 </body>

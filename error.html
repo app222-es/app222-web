@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0F090D" />
+  <title>Error — 222</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0F090D;
+      --card: rgba(24, 15, 21, 0.88);
+      --card-solid: #180F15;
+      --ink: #F5EAEF;
+      --muted: #A8919C;
+      --line: #38242F;
+      --accent: #F26484;
+      --accent2: #F78163;
+      --accent3: #FFA04D;
+      --sage: #84C3A5;
+      --danger: #E05263;
+      --tone-start: var(--accent);
+      --tone-end: var(--accent3);
+      --tone-glow: rgba(242, 100, 132, 0.20);
+      --tone-halo-b: rgba(255, 160, 77, 0.16);
+    }
+    body[data-tone="server"] {
+      --tone-start: var(--danger);
+      --tone-end: var(--accent2);
+      --tone-glow: rgba(224, 82, 99, 0.22);
+      --tone-halo-b: rgba(247, 129, 99, 0.16);
+    }
+    body[data-tone="warn"] {
+      --tone-start: var(--accent2);
+      --tone-end: var(--accent3);
+      --tone-glow: rgba(255, 160, 77, 0.20);
+      --tone-halo-b: rgba(242, 100, 132, 0.15);
+    }
+    body[data-tone="offline"] {
+      --tone-start: var(--sage);
+      --tone-end: var(--accent3);
+      --tone-glow: rgba(132, 195, 165, 0.18);
+      --tone-halo-b: rgba(255, 160, 77, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 16%, var(--tone-glow), transparent 44%),
+        radial-gradient(circle at 86% 24%, var(--tone-halo-b), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(132, 195, 165, 0.07), transparent 46%);
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(15, 9, 13, 0.72);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 100, 132, 0.35), rgba(255, 160, 77, 0.3), transparent);
+    }
+    .nav {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 2vw, 28px);
+      height: 70px;
+      display: flex;
+      align-items: center;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(242, 100, 132, 0.35));
+      transition: transform .4s ease;
+    }
+    .brand:hover img { transform: rotate(16deg) scale(1.06); }
+    .brand span { font-size: clamp(15px, 1.5vw, 17px); font-weight: 500; letter-spacing: 0.1px; }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(32px, 6vw, 64px) clamp(18px, 4vw, 40px);
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+      animation: fadeUp .55s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Left editorial column */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--tone-start), var(--tone-end));
+      animation: pulseSoft 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .code {
+      margin: 0 0 6px;
+      font-size: clamp(64px, 9vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--tone-start), var(--tone-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 28px var(--tone-glow));
+    }
+    .code.is-text {
+      font-size: clamp(40px, 5.8vw, 56px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 10px 0 14px;
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.16;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    h1 .serif {
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--tone-start), var(--tone-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .desc {
+      margin: 0 0 26px;
+      max-width: 480px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .live-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(24, 15, 21, 0.72);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .live-note.is-ready {
+      border-color: rgba(132, 195, 165, 0.45);
+      color: var(--sage);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      padding: 13px 26px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--tone-start), var(--tone-end));
+      background-origin: border-box;
+      background-clip: border-box;
+      background-repeat: no-repeat;
+      color: #0F090D;
+      font-weight: 600;
+      box-shadow: 0 10px 28px var(--tone-glow);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.94; }
+    .btn-ghost {
+      border-color: var(--line);
+      background: var(--card);
+      color: var(--ink);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      border-color: var(--accent);
+      box-shadow: 0 0 22px rgba(242, 100, 132, 0.16);
+    }
+
+    /* Right companion panel */
+    .panel-halo {
+      position: relative;
+    }
+    .panel-halo::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 30% 20%, var(--tone-glow), transparent 58%),
+        radial-gradient(circle at 80% 85%, var(--tone-halo-b), transparent 58%);
+      filter: blur(26px);
+      opacity: 0.78;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .panel {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 32px 30px 26px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--tone-start), var(--tone-end), transparent);
+      opacity: 0.65;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .panel-label {
+      font-size: 12px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .panel-star {
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(15, 9, 13, 0.72);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      margin-top: 1px;
+    }
+    .steps strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .help {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .help a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .help a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 840px) {
+      .stage {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        gap: 28px;
+      }
+      .panel { padding: 26px 22px 22px; }
+    }
+    @media (max-width: 520px) {
+      .actions { flex-direction: column; }
+      .btn { width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/">
+        <img src="/icon.png" alt="222" />
+        <span>Espacios Compartidos</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage" aria-live="polite">
+      <section class="hero-col">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span id="errBadge">Acceso</span>
+        </div>
+        <p class="code serif" id="errCode">401</p>
+        <h1 id="errTitle">Este rincón es privado, <span class="serif">inicia sesión</span></h1>
+        <p class="desc" id="errDesc">Para ver esta sección necesitas entrar primero con tu cuenta de 222.</p>
+        <div class="live-note" id="liveNote" hidden></div>
+        <div class="actions">
+          <a class="btn btn-primary" id="primaryBtn" href="/cuenta/">Iniciar sesión</a>
+          <a class="btn btn-ghost" id="secondaryBtn" href="/">Volver a 222</a>
+          <button class="btn btn-ghost" id="retryBtn" type="button" hidden>Reintentar</button>
+        </div>
+      </section>
+
+      <aside class="panel-halo">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-label">Cómo continuar</span>
+            <span class="panel-star" aria-hidden="true">✦</span>
+          </div>
+          <ol class="steps" id="errSteps"></ol>
+          <div class="help">
+            ¿Necesitas ayuda? Escribe a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">app222admin@gmail.com</a>.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const ERRORS = {
+        '400': {
+          badge: 'Solicitud',
+          code: '400',
+          titleHtml: 'Algo en el enlace <span class="serif">no encaja</span>',
+          titleText: 'La petición no es válida',
+          desc: 'Faltan datos o la dirección tiene un formato incorrecto.',
+          tone: 'warn',
+          steps: [
+            'Comprueba que el enlace esté completo y no se haya cortado al copiarlo.',
+            'Vuelve a la página anterior o entra desde la portada de 222.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: false
+        },
+        '401': {
+          badge: 'Acceso',
+          code: '401',
+          titleHtml: 'Este rincón es privado, <span class="serif">inicia sesión</span>',
+          titleText: 'Necesitas iniciar sesión',
+          desc: 'Para ver esta sección necesitas entrar primero con tu usuario o correo de 222.',
+          tone: 'warn',
+          steps: [
+            'Entra en <strong>Mi cuenta</strong> con tu usuario, correo y contraseña.',
+            'Si venías de un enlace compartido, vuelve a abrirlo justo después de entrar.'
+          ],
+          primary: { label: 'Iniciar sesión', href: '/cuenta/' },
+          secondary: { label: 'Volver a 222', href: '/' },
+          retry: false
+        },
+        '403': {
+          badge: 'Permisos',
+          code: '403',
+          titleHtml: 'No tienes permiso <span class="serif">para entrar aquí</span>',
+          titleText: 'Acceso denegado',
+          desc: 'Esta zona es privada o no está disponible para tu sesión actual.',
+          tone: 'server',
+          steps: [
+            'Asegúrate de haber iniciado sesión con la cuenta correcta.',
+            'Si crees que deberías tener acceso, vuelve al inicio e inténtalo de nuevo.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: false
+        },
+        '404': {
+          badge: 'Ruta',
+          code: '404',
+          titleHtml: 'Esta página <span class="serif">no existe</span>',
+          titleText: 'Esta página no existe',
+          desc: 'Puede que el enlace haya caducado, se haya movido o la dirección tenga un error.',
+          tone: 'default',
+          steps: [
+            'Revisa si la dirección está bien escrita en la barra del navegador.',
+            'Vuelve a la portada de 222 o entra directamente en tu cuenta.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: false
+        },
+        '408': {
+          badge: 'Conexión',
+          code: '408',
+          titleHtml: 'La respuesta <span class="serif">tardó demasiado</span>',
+          titleText: 'Tiempo de espera agotado',
+          desc: 'La petición se interrumpió antes de completarse.',
+          tone: 'warn',
+          steps: [
+            'Comprueba que tu conexión esté estable.',
+            'Pulsa <strong>Reintentar</strong> para volver a cargar la página.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: true
+        },
+        '429': {
+          badge: 'Límite temporal',
+          code: '429',
+          titleHtml: 'Demasiados intentos <span class="serif">seguidos</span>',
+          titleText: 'Demasiados intentos seguidos',
+          desc: 'Has hecho varias peticiones muy rápido. Espera unos segundos antes de probar otra vez.',
+          tone: 'warn',
+          cooldown: 8,
+          steps: [
+            'Espera a que termine la cuenta atrás para evitar bloqueos temporales.',
+            'Cuando el botón vuelva a estar activo, pulsa <strong>Reintentar</strong>.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: null,
+          retry: true
+        },
+        '500': {
+          badge: 'Servidor',
+          code: '500',
+          titleHtml: 'Algo ha salido <span class="serif">mal</span>',
+          titleText: 'Algo ha salido mal',
+          desc: 'Ha ocurrido un fallo inesperado al procesar tu solicitud.',
+          tone: 'server',
+          steps: [
+            'Suele ser algo puntual: espera unos instantes y pulsa <strong>Reintentar</strong>.',
+            'Si el problema continúa, escríbenos indicando qué estabas haciendo.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: true
+        },
+        '502': {
+          badge: 'Puerta de enlace',
+          code: '502',
+          titleHtml: 'Respuesta <span class="serif">inválida</span>',
+          titleText: 'Respuesta inválida',
+          desc: 'No pudimos conectar correctamente con el servicio de 222.',
+          tone: 'server',
+          steps: [
+            'Espera unos segundos y vuelve a intentarlo.',
+            'Si persiste, vuelve al inicio para comprobar el estado general.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: true
+        },
+        '503': {
+          badge: 'Mantenimiento',
+          code: '503',
+          titleHtml: 'Servicio <span class="serif">no disponible</span>',
+          titleText: 'Servicio no disponible',
+          desc: 'Estamos realizando ajustes o hay mucha carga temporal.',
+          tone: 'server',
+          steps: [
+            'Volveremos a estar disponibles en unos minutos.',
+            'Puedes recargar la página en un momento para comprobarlo.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: null,
+          retry: true
+        },
+        '504': {
+          badge: 'Tiempo de espera',
+          code: '504',
+          titleHtml: 'El servidor <span class="serif">tardó demasiado</span>',
+          titleText: 'El servidor tardó demasiado',
+          desc: 'No llegó una respuesta a tiempo desde el servidor.',
+          tone: 'server',
+          steps: [
+            'Prueba a recargar en unos segundos.',
+            'Si vuelve a ocurrir, intenta acceder de nuevo desde la portada.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: null,
+          retry: true
+        },
+        'offline': {
+          badge: 'Estado de red',
+          code: 'Sin conexión',
+          isText: true,
+          titleHtml: 'No tienes internet <span class="serif">ahora mismo</span>',
+          titleText: 'Sin conexión a internet',
+          desc: 'Parece que tu dispositivo se ha quedado sin red.',
+          tone: 'offline',
+          steps: [
+            'Revisa tu conexión Wi-Fi o los datos móviles.',
+            'En cuanto vuelva la señal te avisaremos aquí para que puedas reintentar.'
+          ],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: null,
+          retry: true
+        },
+        'sesion-caducada': {
+          badge: 'Seguridad',
+          code: 'Sesión caducada',
+          isText: true,
+          titleHtml: 'Vuelve a entrar <span class="serif">en tu cuenta</span>',
+          titleText: 'Sesión caducada',
+          desc: 'Por seguridad, tu sesión se ha cerrado tras un tiempo inactiva.',
+          tone: 'warn',
+          steps: [
+            'Inicia sesión de nuevo para recuperar tu acceso al instante.',
+            'Tus espacios y datos siguen intactos.'
+          ],
+          primary: { label: 'Iniciar sesión', href: '/cuenta/' },
+          secondary: { label: 'Volver a 222', href: '/' },
+          retry: false
+        }
+      };
+
+      const ALIASES = {
+        'sin-conexion': 'offline',
+        'sinconexion': 'offline',
+        'sin_conexion': 'offline',
+        'conexion': 'offline',
+        'network': 'offline',
+        'red': 'offline',
+        'offline': 'offline',
+        'sesion-caducada': 'sesion-caducada',
+        'sesion_caducada': 'sesion-caducada',
+        'sesioncaducada': 'sesion-caducada',
+        'sesion': 'sesion-caducada',
+        'session-expired': 'sesion-caducada',
+        'expired': 'sesion-caducada',
+        'caducada': 'sesion-caducada'
+      };
+
+      function normalizarClave(raw) {
+        if (!raw) return '';
+        const limpio = String(raw)
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, '-');
+        return ALIASES[limpio] || limpio;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawParam = params.get('codigo') || params.get('code') || params.get('tipo') || params.get('error') || params.get('status') || '';
+      let key = normalizarClave(rawParam);
+
+      if (!key && navigator.onLine === false) key = 'offline';
+      if (!key) key = '404';
+
+      let cfg = ERRORS[key];
+      if (!cfg && /^[45]\d{2}$/.test(key)) {
+        const es5xx = key.startsWith('5');
+        cfg = {
+          badge: es5xx ? 'Servidor' : 'Solicitud',
+          code: key,
+          titleHtml: es5xx ? 'Algo ha salido <span class="serif">mal</span>' : 'No se pudo abrir <span class="serif">esta página</span>',
+          titleText: es5xx ? 'Algo ha salido mal' : 'No se pudo abrir esta página',
+          desc: es5xx
+            ? 'No se pudo completar la petición en el servidor. Inténtalo de nuevo en un momento.'
+            : 'La solicitud no se pudo completar correctamente.',
+          tone: es5xx ? 'server' : 'warn',
+          steps: es5xx
+            ? ['Espera unos segundos y pulsa <strong>Reintentar</strong>.', 'Si continúa fallando, vuelve a la portada de 222.']
+            : ['Comprueba la dirección e inténtalo de nuevo.', 'Vuelve al inicio o accede desde tu cuenta.'],
+          primary: { label: 'Volver a 222', href: '/' },
+          secondary: { label: 'Mi cuenta', href: '/cuenta/' },
+          retry: es5xx
+        };
+      }
+      if (!cfg) cfg = ERRORS['404'];
+
+      if (cfg.tone && cfg.tone !== 'default') {
+        document.body.setAttribute('data-tone', cfg.tone);
+      } else {
+        document.body.removeAttribute('data-tone');
+      }
+
+      const badgeEl = document.getElementById('errBadge');
+      const codeEl = document.getElementById('errCode');
+      const titleEl = document.getElementById('errTitle');
+      const descEl = document.getElementById('errDesc');
+      const stepsEl = document.getElementById('errSteps');
+      const liveNote = document.getElementById('liveNote');
+      const primaryBtn = document.getElementById('primaryBtn');
+      const secondaryBtn = document.getElementById('secondaryBtn');
+      const retryBtn = document.getElementById('retryBtn');
+
+      badgeEl.textContent = cfg.badge;
+      codeEl.textContent = cfg.code;
+      codeEl.classList.toggle('is-text', Boolean(cfg.isText));
+      titleEl.innerHTML = cfg.titleHtml;
+      descEl.textContent = cfg.desc;
+      document.title = `${cfg.titleText} — 222`;
+
+      stepsEl.innerHTML = '';
+      (cfg.steps || []).forEach(function (texto, idx) {
+        const li = document.createElement('li');
+        const num = document.createElement('span');
+        num.className = 'step-num serif';
+        num.textContent = `0${idx + 1}`;
+        const body = document.createElement('span');
+        body.innerHTML = texto;
+        li.appendChild(num);
+        li.appendChild(body);
+        stepsEl.appendChild(li);
+      });
+
+      if (cfg.primary) {
+        primaryBtn.textContent = cfg.primary.label;
+        primaryBtn.href = cfg.primary.href;
+        primaryBtn.hidden = false;
+      } else {
+        primaryBtn.hidden = true;
+      }
+
+      if (cfg.secondary) {
+        secondaryBtn.textContent = cfg.secondary.label;
+        secondaryBtn.href = cfg.secondary.href;
+        secondaryBtn.hidden = false;
+      } else {
+        secondaryBtn.hidden = true;
+      }
+
+      retryBtn.hidden = !cfg.retry;
+      retryBtn.addEventListener('click', function () {
+        if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.origin) === 0) {
+          window.history.back();
+        } else {
+          window.location.reload();
+        }
+      });
+
+      if (cfg.cooldown) {
+        let left = cfg.cooldown;
+        retryBtn.disabled = true;
+        liveNote.hidden = false;
+        liveNote.textContent = `Podrás reintentar en ${left} s…`;
+        const iv = setInterval(function () {
+          left -= 1;
+          if (left <= 0) {
+            clearInterval(iv);
+            retryBtn.disabled = false;
+            liveNote.textContent = 'Ya puedes volver a intentarlo';
+            liveNote.classList.add('is-ready');
+          } else {
+            liveNote.textContent = `Podrás reintentar en ${left} s…`;
+          }
+        }, 1000);
+      }
+
+      if (key === 'offline') {
+        liveNote.hidden = false;
+        liveNote.textContent = navigator.onLine ? 'Conexión detectada — ya puedes reintentar' : 'Esperando conexión…';
+        if (navigator.onLine) liveNote.classList.add('is-ready');
+        window.addEventListener('online', function () {
+          liveNote.textContent = 'Conexión recuperada — ya puedes reintentar';
+          liveNote.classList.add('is-ready');
+        });
+        window.addEventListener('offline', function () {
+          liveNote.textContent = 'Esperando conexión…';
+          liveNote.classList.remove('is-ready');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
