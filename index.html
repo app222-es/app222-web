@@ -36,7 +36,8 @@
       -webkit-font-smoothing: antialiased;
     }
     .serif { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
+    .wrap { width: 100%; max-width: 1640px; margin: 0 auto; padding: 0 clamp(14px, 2vw, 28px); }
+    header .wrap { max-width: 100%; }
 
     .reveal {
       opacity: 0;
@@ -110,7 +111,7 @@
     .hero h1 {
       margin: 0 auto 20px;
       padding: 0;
-      max-width: 980px;
+      max-width: 1200px;
       font-size: clamp(36px, 5.8vw, 62px);
       line-height: 1.12;
       font-weight: 400;
@@ -118,7 +119,7 @@
     }
     .hero p.lead {
       margin: 0 auto 36px;
-      max-width: 720px;
+      max-width: 920px;
       color: var(--muted);
       font-size: 17px;
       font-weight: 300;
@@ -166,7 +167,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      max-width: 960px;
+      max-width: 1200px;
       margin: 0 auto 42px;
       position: relative;
     }
