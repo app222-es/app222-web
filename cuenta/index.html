@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var guard = localStorage.getItem('222-web-tema') || 'sistema';
+        var esClaro = guard === 'claro' || guard === 'light' || (guard === 'sistema' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+        if (esClaro) document.documentElement.setAttribute('data-theme', 'light');
+      } catch {}
+    })();
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -18,11 +27,31 @@
       --ink: #F5EAEF;
       --muted: #B6A1AC;
       --line: rgba(245, 234, 239, 0.12);
-      --accent: #F26484;
-      --accent2: #F78163;
-      --accent3: #FFA04D;
+      --header-bg: rgba(15, 9, 13, 0.72);
+      --panel-bg: rgba(255, 245, 248, 0.032);
+      --toast-bg: rgba(24, 15, 21, 0.92);
+      --accent: #E84A6A;
+      --accent2: #F07154;
+      --accent3: #F79A4B;
+      --on-accent: #0F090D;
+      --accent-glow: rgba(232, 74, 106, 0.22);
       --sage: #84C3A5;
       --danger: #E05263;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #FBF6F8;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-solid: #FFFFFF;
+      --surface: rgba(29, 18, 24, 0.04);
+      --ink: #1C1117;
+      --muted: #6C5662;
+      --line: rgba(29, 18, 24, 0.12);
+      --header-bg: rgba(251, 246, 248, 0.82);
+      --panel-bg: rgba(255, 255, 255, 0.82);
+      --toast-bg: rgba(255, 255, 255, 0.95);
+      --sage: #2E8B64;
+      --danger: #C93549;
     }
     * { box-sizing: border-box; }
     body {
@@ -32,13 +61,15 @@
       flex-direction: column;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 14% 12%, rgba(242, 100, 132, 0.17), transparent 42%),
-        radial-gradient(circle at 86% 22%, rgba(255, 160, 77, 0.12), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(132, 195, 165, 0.08), transparent 46%);
+        radial-gradient(circle at 14% 12%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 44%),
+        radial-gradient(circle at 86% 22%, color-mix(in srgb, var(--accent3) 13%, transparent), transparent 42%),
+        radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--accent2) 9%, transparent), transparent 46%);
       color: var(--ink);
       font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      transition: background-color .25s ease, color .25s ease;
     }
     .serif { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; }
 
@@ -48,7 +79,7 @@
       z-index: 20;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(15, 9, 13, 0.72);
+      background: var(--header-bg);
     }
     header::after {
       content: '';
@@ -57,28 +88,64 @@
       right: 0;
       bottom: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(242, 100, 132, 0.35), rgba(255, 160, 77, 0.3), transparent);
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 42%, transparent), color-mix(in srgb, var(--accent3) 34%, transparent), transparent);
     }
     .nav {
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
-      padding: 0 clamp(14px, 2vw, 28px);
+      padding: 0 clamp(12px, 1.6vw, 24px);
       height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); white-space: nowrap; }
     .brand img {
       width: 34px;
       height: 34px;
       object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(242, 100, 132, 0.35));
+      filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 40%, transparent));
       transition: transform .4s ease;
     }
     .brand:hover img { transform: rotate(16deg) scale(1.06); }
     .brand span { font-size: clamp(15px, 1.5vw, 17px); font-weight: 500; letter-spacing: 0.1px; }
+    .nav-actions { display: inline-flex; align-items: center; gap: 10px; }
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      gap: 2px;
+    }
+    .theme-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .theme-opt:hover { color: var(--ink); }
+    .theme-opt.is-active {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 36%, transparent);
+    }
+    @media (max-width: 640px) {
+      .theme-opt span { display: none; }
+      .theme-opt { padding: 0 9px; }
+    }
     .back {
       padding: 8px 16px;
       border-radius: 999px;
@@ -87,16 +154,17 @@
       color: var(--ink);
       font-size: 13.5px;
       text-decoration: none;
+      white-space: nowrap;
       transition: border-color .2s ease, box-shadow .2s ease;
     }
-    .back:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(242, 100, 132, 0.16); }
+    .back:hover { border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 20%, transparent); }
 
     main {
       flex: 1;
       width: 100%;
-      max-width: 1180px;
+      max-width: 1640px;
       margin: 0 auto;
-      padding: clamp(28px, 5vw, 56px) clamp(16px, 3vw, 32px) 64px;
+      padding: clamp(20px, 3.5vw, 44px) clamp(10px, 1.5vw, 20px) 56px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -130,7 +198,7 @@
       width: 44px;
       height: 44px;
       object-fit: contain;
-      filter: drop-shadow(0 0 14px rgba(242, 100, 132, 0.4));
+      filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 42%, transparent));
       animation: spinStar 2.2s linear infinite;
     }
 
@@ -213,8 +281,8 @@
       inset: -18px;
       border-radius: 36px;
       background:
-        radial-gradient(circle at 26% 22%, rgba(242, 100, 132, 0.24), transparent 56%),
-        radial-gradient(circle at 80% 82%, rgba(255, 160, 77, 0.18), transparent 56%);
+        radial-gradient(circle at 26% 22%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 56%),
+        radial-gradient(circle at 80% 82%, color-mix(in srgb, var(--accent3) 18%, transparent), transparent 56%);
       filter: blur(28px);
       opacity: 0.85;
       z-index: 0;
@@ -250,7 +318,7 @@
       width: 156px;
       height: 156px;
       padding: 0;
-      border: 2px solid rgba(242, 100, 132, 0.5);
+      border: 2px solid color-mix(in srgb, var(--accent) 52%, transparent);
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
       color: var(--on-accent, #0F090D);
@@ -413,7 +481,7 @@
     .avatar-btn:hover {
       transform: scale(1.03);
       border-color: var(--accent);
-      box-shadow: 0 12px 34px rgba(242, 100, 132, 0.38);
+      box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 38%, transparent);
     }
     .avatar-btn img {
       width: 100%;
@@ -483,7 +551,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.42fr) minmax(290px, 0.92fr);
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 0.9fr);
       gap: 24px;
       margin-top: 0;
       align-items: start;
@@ -496,14 +564,17 @@
     .panel {
       position: relative;
       z-index: 1;
-      overflow: hidden;
-      background: rgba(255, 245, 248, 0.032);
+      overflow: visible;
+      background: var(--panel-bg);
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 26px 28px;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 48px rgba(0, 0, 0, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 48px rgba(0, 0, 0, 0.14);
+    }
+    html[data-theme="light"] .panel {
+      box-shadow: 0 12px 34px rgba(28, 17, 23, 0.06);
     }
     .danger-disclosure {
       margin-top: 18px;
@@ -636,7 +707,7 @@
     }
     .btn-primary:hover:not(:disabled) { opacity: 0.94; }
     .btn-ghost { background: var(--card-solid); border-color: var(--line); color: var(--ink); }
-    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 0 18px rgba(242, 100, 132, 0.14); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent); }
     .btn-danger { background: transparent; border-color: rgba(224, 82, 99, 0.5); color: var(--danger); }
     .btn-danger:hover:not(:disabled) { border-color: var(--danger); background: rgba(224, 82, 99, 0.08); }
 
@@ -669,10 +740,10 @@
       padding: 11px 18px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: rgba(24, 15, 21, 0.92);
+      background: var(--toast-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.04);
       color: var(--ink);
       font-size: 13.5px;
       font-weight: 500;
@@ -804,8 +875,8 @@
       text-align: left;
       transition: border-color .2s ease, transform .15s ease;
     }
-    .accent-pill:hover { transform: translateY(-1px); border-color: rgba(242, 100, 132, 0.55); }
-    .accent-pill.is-active { border-color: var(--accent); background: rgba(242, 100, 132, 0.12); font-weight: 500; }
+    .accent-pill:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+    .accent-pill.is-active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 500; }
     .accent-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.2); }
 
     .fav-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -821,11 +892,200 @@
       font-size: 13.5px;
     }
     .fav-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .detail-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .zodiac-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.045);
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .zodiac-badge svg { width: 13px; height: 13px; color: var(--accent); flex-shrink: 0; }
+    .size-table-wrap {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255, 245, 248, 0.02);
+    }
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .size-table th, .size-table td {
+      padding: 9px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    .size-table tr:last-child td { border-bottom: 0; }
+    .size-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .size-table td:last-child { font-weight: 500; text-align: right; color: var(--ink); }
+    .size-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 245, 248, 0.02);
+    }
+    .size-edit-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 0.95fr) minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+    }
+    .size-edit-row label {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .size-edit-row input { padding: 8px 10px; font-size: 13px; border-radius: 10px; }
+    .mini-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .mini-card {
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 245, 248, 0.035);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .mini-card-key {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .mini-card-val { color: var(--ink); font-weight: 500; }
+
+    .native-select-hidden {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+    }
+    .cselect { position: relative; width: 100%; }
+    .cselect-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14.5px;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .cselect-trigger.is-placeholder { color: var(--muted); }
+    .cselect.is-open .cselect-trigger,
+    .cselect-trigger:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    .cselect-chevron {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform .2s ease;
+    }
+    .cselect.is-open .cselect-chevron { transform: rotate(180deg); color: var(--accent); }
+    .cselect-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card-solid);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      animation: fadeUp .16s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    html[data-theme="light"] .cselect-menu {
+      box-shadow: 0 16px 36px rgba(28, 17, 23, 0.14), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .cselect-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+    .cselect-option:hover {
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .cselect-option.is-selected {
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .cselect-option.is-selected::after {
+      content: '●';
+      font-size: 9px;
+      color: var(--accent);
+    }
 
     @media (max-width: 720px) {
       .form-grid { grid-template-columns: 1fr; }
       .accent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fav-add { grid-template-columns: 1fr; }
+      .detail-add { grid-template-columns: 1fr; }
+      .size-edit-grid { grid-template-columns: 1fr; }
     }
     .space-tag {
       display: inline-flex;
@@ -841,9 +1101,9 @@
     .space-dot.is-friend { background: var(--sage); }
     .spaces li span:last-child { color: var(--muted); font-size: 12.5px; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 920px) {
       .login-stage { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 28px; }
-      .account-hero { grid-template-columns: 1fr; gap: 24px; justify-items: center; text-align: left; }
+      .account-hero { grid-template-columns: 1fr; gap: 22px; justify-items: center; text-align: left; }
       .hero-identity { width: 100%; }
       .avatar-stage, .avatar-btn { width: 126px; height: 126px; }
       .hero-fields, .profile-read-grid { grid-template-columns: 1fr; }
@@ -851,7 +1111,18 @@
     }
     @media (max-width: 720px) {
       .grid { grid-template-columns: 1fr; }
-      .panel { padding: 24px 20px; }
+      .panel { padding: 22px 18px; }
+    }
+    @media (max-width: 520px) {
+      .brand span { display: none; }
+      .nav-actions { gap: 8px; }
+      .back { padding: 7px 12px; font-size: 12.5px; }
+      main { padding: 18px 10px 44px; }
+      .panel { padding: 18px 14px; border-radius: 20px; }
+      .inline-action input { min-width: 0; flex-basis: 100%; }
+      .cumple-row { grid-template-columns: 1fr 1fr; }
+      .cumple-row input:last-child { grid-column: 1 / -1; }
+      .spaces li { flex-direction: column; align-items: flex-start; gap: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -866,8 +1137,24 @@
         <img src="/icon.png" alt="222" />
         <span>Espacios Compartidos</span>
       </a>
-      <a class="back" id="headerBack" href="/" hidden>← Volver a 222</a>
-      <button class="back" id="headerLogout" type="button" style="cursor:pointer;font-family:inherit;" hidden>Cerrar sesión</button>
+      <div class="nav-actions">
+        <div class="theme-switch" id="themeSwitch" role="group" aria-label="Tema visual">
+          <button class="theme-opt" type="button" data-theme-val="claro" title="Tema claro" aria-label="Tema claro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Claro</span>
+          </button>
+          <button class="theme-opt" type="button" data-theme-val="oscuro" title="Tema oscuro" aria-label="Tema oscuro">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Oscuro</span>
+          </button>
+          <button class="theme-opt" type="button" data-theme-val="sistema" title="Según el sistema" aria-label="Tema del sistema">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            <span>Sistema</span>
+          </button>
+        </div>
+        <a class="back" id="headerBack" href="/" hidden>← Volver a 222</a>
+        <button class="back" id="headerLogout" type="button" style="cursor:pointer;font-family:inherit;" hidden>Cerrar sesión</button>
+      </div>
     </div>
   </header>
 
@@ -1075,19 +1362,82 @@
               </div>
             </div>
             <div class="section-sep"></div>
-            <div class="section-kicker">Detalles y gustos</div>
+            <div class="section-kicker">Tallas</div>
+            <div class="form-grid">
+              <div class="full-col">
+                <div id="sizeEditGrid" class="size-edit-grid"></div>
+              </div>
+            </div>
+            <div class="section-sep"></div>
+            <div class="section-kicker">Salud, cuidados y estilo</div>
             <div class="form-grid">
               <div>
-                <label for="profTallas">Tallas</label>
-                <input id="profTallas" type="text" maxlength="120" placeholder="Camiseta, calzado, anillo..." />
+                <label for="profAlergias">Alergias</label>
+                <input id="profAlergias" type="text" maxlength="160" placeholder="Frutos secos, polen..." />
               </div>
               <div>
-                <label for="profAlergias">Alergias</label>
-                <input id="profAlergias" type="text" maxlength="120" placeholder="Frutos secos, polen..." />
+                <label for="profDieta">Dieta e intolerancias</label>
+                <input id="profDieta" type="text" maxlength="160" placeholder="Sin lactosa, vegetariana, sin picante..." />
               </div>
+              <div>
+                <label for="profEvitar">Cosas a evitar / No me gusta</label>
+                <input id="profEvitar" type="text" maxlength="160" placeholder="Cilantro, sorpresas en público..." />
+              </div>
+              <div>
+                <label for="profMedico">Datos útiles (opcional)</label>
+                <input id="profMedico" type="text" maxlength="120" placeholder="Grupo A+, lentillas..." />
+              </div>
+              <div>
+                <label for="profLenguajeAmor">Lenguaje del amor</label>
+                <select id="profLenguajeAmor">
+                  <option value="">Sin especificar</option>
+                  <option value="tiempo">Tiempo de calidad</option>
+                  <option value="palabras">Palabras de afirmación</option>
+                  <option value="contacto">Contacto físico</option>
+                  <option value="actos">Actos de servicio</option>
+                  <option value="regalos">Regalos y detalles</option>
+                </select>
+              </div>
+              <div>
+                <label for="profMetal">Metal favorito (joyería)</label>
+                <select id="profMetal">
+                  <option value="">Sin especificar</option>
+                  <option value="plata">Plata</option>
+                  <option value="oro">Oro</option>
+                  <option value="oro_rosa">Oro rosa</option>
+                  <option value="mixto">Me da igual / Mixto</option>
+                </select>
+              </div>
+              <div>
+                <label for="profBebida">Bebida de cabecera</label>
+                <select id="profBebida">
+                  <option value="">Sin especificar</option>
+                  <option value="cafe">Café</option>
+                  <option value="te">Té / Infusiones</option>
+                  <option value="matcha">Matcha</option>
+                  <option value="cacao">Chocolate / Cacao</option>
+                </select>
+              </div>
+              <div>
+                <label for="profRitmo">Ritmo diario</label>
+                <select id="profRitmo">
+                  <option value="">Sin especificar</option>
+                  <option value="madrugador">Madrugador/a</option>
+                  <option value="nocturno">Nocturno/a</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+            <div class="section-sep"></div>
+            <div class="section-kicker">Detalles y favoritos</div>
+            <div class="form-grid">
               <div class="full-col">
-                <label for="profDetalles">Detalles sobre ti</label>
-                <textarea id="profDetalles" maxlength="300" placeholder="Cosas que te gustan, manías, pistas para regalos..."></textarea>
+                <label>Detalles sobre ti</label>
+                <div id="detailList" class="fav-list"></div>
+                <div class="detail-add">
+                  <input id="detailInput" type="text" maxlength="120" placeholder="Añade un detalle corto (ej. Café con leche de avena)" />
+                  <button class="btn btn-ghost btn-sm" type="button" id="addDetailBtn">Añadir</button>
+                </div>
               </div>
               <div class="full-col">
                 <label>Favoritos</label>
@@ -1187,6 +1537,7 @@
       const downloadBtn = document.getElementById('downloadBtn');
       const headerBack = document.getElementById('headerBack');
       const headerLogout = document.getElementById('headerLogout');
+      const themeSwitch = document.getElementById('themeSwitch');
       const deleteBtn = document.getElementById('deleteBtn');
       const confirmDelete = document.getElementById('confirmDelete');
       const photoGallery = document.getElementById('photoGallery');
@@ -1199,9 +1550,18 @@
       const profPronombresWrap = document.getElementById('profPronombresWrap');
       const profPronombres = document.getElementById('profPronombres');
       const accentPicker = document.getElementById('accentPicker');
-      const profTallas = document.getElementById('profTallas');
+      const sizeEditGrid = document.getElementById('sizeEditGrid');
       const profAlergias = document.getElementById('profAlergias');
-      const profDetalles = document.getElementById('profDetalles');
+      const profDieta = document.getElementById('profDieta');
+      const profEvitar = document.getElementById('profEvitar');
+      const profMedico = document.getElementById('profMedico');
+      const profLenguajeAmor = document.getElementById('profLenguajeAmor');
+      const profMetal = document.getElementById('profMetal');
+      const profBebida = document.getElementById('profBebida');
+      const profRitmo = document.getElementById('profRitmo');
+      const detailList = document.getElementById('detailList');
+      const detailInput = document.getElementById('detailInput');
+      const addDetailBtn = document.getElementById('addDetailBtn');
       const favList = document.getElementById('favList');
       const favKey = document.getElementById('favKey');
       const favVal = document.getElementById('favVal');
@@ -1225,6 +1585,129 @@
         { clave: 'rojo_negro', nombre: 'Crimson Noir', c1: '#FF1F38', c2: '#D9162D', c3: '#593C44', sobre: '#FFFFFF', glow: 'rgba(255, 31, 56, 0.24)' },
       ];
 
+      const mediaClaro = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      let modoTemaActual = 'sistema';
+      try {
+        const guardado = localStorage.getItem('222-web-tema');
+        if (guardado === 'light' || guardado === 'claro') modoTemaActual = 'claro';
+        else if (guardado === 'dark' || guardado === 'oscuro') modoTemaActual = 'oscuro';
+        else if (guardado === 'sistema') modoTemaActual = 'sistema';
+      } catch {}
+
+      function aplicarTemaWeb(modo) {
+        modoTemaActual = modo === 'claro' || modo === 'oscuro' ? modo : 'sistema';
+        const esClaro = modoTemaActual === 'claro' || (modoTemaActual === 'sistema' && Boolean(mediaClaro?.matches));
+        if (esClaro) document.documentElement.setAttribute('data-theme', 'light');
+        else document.documentElement.removeAttribute('data-theme');
+        themeSwitch.querySelectorAll('.theme-opt').forEach((btn) => {
+          const activo = btn.dataset.themeVal === modoTemaActual;
+          btn.classList.toggle('is-active', activo);
+          btn.setAttribute('aria-pressed', String(activo));
+        });
+        try { localStorage.setItem('222-web-tema', modoTemaActual); } catch {}
+      }
+
+      aplicarTemaWeb(modoTemaActual);
+      themeSwitch.querySelectorAll('.theme-opt').forEach((btn) => {
+        btn.addEventListener('click', () => aplicarTemaWeb(btn.dataset.themeVal));
+      });
+      if (mediaClaro) {
+        mediaClaro.addEventListener('change', () => {
+          if (modoTemaActual === 'sistema') aplicarTemaWeb('sistema');
+        });
+      }
+
+      const selectsCustom = [];
+
+      function cerrarSelectsCustom(excepto) {
+        selectsCustom.forEach(({ wrap, menu, trigger }) => {
+          if (wrap === excepto) return;
+          wrap.classList.remove('is-open');
+          menu.hidden = true;
+          trigger.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function sincronizarSelectsCustom() {
+        selectsCustom.forEach(({ select, labelEl, trigger, menu }) => {
+          const opt = select.options[select.selectedIndex] || select.options[0];
+          labelEl.textContent = opt ? opt.textContent : 'Sin especificar';
+          trigger.classList.toggle('is-placeholder', !select.value);
+          menu.querySelectorAll('.cselect-option').forEach((btn) => {
+            btn.classList.toggle('is-selected', btn.dataset.value === select.value);
+          });
+        });
+      }
+
+      function montarSelectCustom(select) {
+        if (!select || select.dataset.cselectReady) return;
+        select.dataset.cselectReady = '1';
+        select.classList.add('native-select-hidden');
+
+        const wrap = document.createElement('div');
+        wrap.className = 'cselect';
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'cselect-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const labelEl = document.createElement('span');
+        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.setAttribute('class', 'cselect-chevron');
+        chevron.setAttribute('viewBox', '0 0 24 24');
+        chevron.setAttribute('fill', 'none');
+        chevron.setAttribute('stroke', 'currentColor');
+        chevron.setAttribute('stroke-width', '2');
+        chevron.setAttribute('stroke-linecap', 'round');
+        chevron.setAttribute('stroke-linejoin', 'round');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        poly.setAttribute('points', '6 9 12 15 18 9');
+        chevron.appendChild(poly);
+        trigger.appendChild(labelEl);
+        trigger.appendChild(chevron);
+
+        const menu = document.createElement('div');
+        menu.className = 'cselect-menu';
+        menu.setAttribute('role', 'listbox');
+        menu.hidden = true;
+
+        Array.from(select.options).forEach((opt) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'cselect-option';
+          item.dataset.value = opt.value;
+          item.textContent = opt.textContent;
+          item.addEventListener('click', () => {
+            select.value = opt.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            sincronizarSelectsCustom();
+            cerrarSelectsCustom();
+          });
+          menu.appendChild(item);
+        });
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const abrir = menu.hidden;
+          cerrarSelectsCustom(abrir ? wrap : null);
+          wrap.classList.toggle('is-open', abrir);
+          menu.hidden = !abrir;
+          trigger.setAttribute('aria-expanded', String(abrir));
+        });
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(menu);
+        select.insertAdjacentElement('afterend', wrap);
+        selectsCustom.push({ select, wrap, trigger, labelEl, menu });
+      }
+
+      [profGenero, profLenguajeAmor, profMetal, profBebida, profRitmo].forEach(montarSelectCustom);
+      sincronizarSelectsCustom();
+      document.addEventListener('click', () => cerrarSelectsCustom());
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarSelectsCustom(); });
+
       function aplicarAcentoWeb(clave) {
         const item = ACENTOS.find((a) => a.clave === clave) || ACENTOS[0];
         const root = document.documentElement.style;
@@ -1238,11 +1721,115 @@
       let cacheExport = null;
       let estadoCuenta = null;
       let acentoElegido = 'cereza';
+      let detallesActuales = [];
       let favoritosActuales = [];
       let realtimeCanal = null;
       let realtimeTimer = null;
       let ultimaEscrituraLocal = 0;
       let acentosMontados = false;
+      let tallasMontadas = false;
+
+      const TALLAS_CONFIG = [
+        { clave: 'camiseta', etiqueta: 'Camiseta / Top', ejemplo: 'S / M / L' },
+        { clave: 'pantalon', etiqueta: 'Pantalón / Vaquero', ejemplo: '36 / 42' },
+        { clave: 'chaqueta', etiqueta: 'Chaqueta / Abrigo', ejemplo: 'M / 38' },
+        { clave: 'sujetador', etiqueta: 'Sujetador', ejemplo: '90B' },
+        { clave: 'ropaInterior', etiqueta: 'Ropa interior', ejemplo: 'S / M' },
+        { clave: 'calzado', etiqueta: 'Calzado', ejemplo: '38 / 43' },
+        { clave: 'anillo', etiqueta: 'Anillo', ejemplo: '12 / 18' },
+      ];
+
+      const MAPAS_PERFIL = {
+        lenguajeAmor: {
+          tiempo: 'Tiempo de calidad',
+          palabras: 'Palabras de afirmación',
+          contacto: 'Contacto físico',
+          actos: 'Actos de servicio',
+          regalos: 'Regalos y detalles',
+        },
+        metal: {
+          plata: 'Plata',
+          oro: 'Oro',
+          oro_rosa: 'Oro rosa',
+          mixto: 'Mixto / Me da igual',
+        },
+        bebida: {
+          cafe: 'Café',
+          te: 'Té / Infusiones',
+          matcha: 'Matcha',
+          cacao: 'Chocolate / Cacao',
+        },
+        ritmo: {
+          madrugador: 'Madrugador/a',
+          nocturno: 'Nocturno/a',
+          flexible: 'Flexible',
+        },
+      };
+
+      const ZODIACO_PATHS = {
+        acuario: ['M3 10l3 -3l3 3l3 -3l3 3l3 -3l3 3', 'M3 17l3 -3l3 3l3 -3l3 3l3 -3l3 3'],
+        piscis: ['M5 3a12 12 0 0 1 0 18', 'M19 3a12 12 0 0 0 0 18', 'M5 12h14'],
+        aries: ['M12 5a5 5 0 1 0 -4 8', 'M12 5a5 5 0 1 1 4 8', 'M12 5v16'],
+        tauro: ['M6 3a6 6 0 0 0 12 0', 'M12 15m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0'],
+        geminis: ['M3 3a21 21 0 0 0 18 0', 'M3 21a21 21 0 0 1 18 0', 'M9 5.5v13', 'M15 5.5v13'],
+        cancer: ['M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M18 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M3 12a10 6.5 0 0 1 14 -6.5', 'M21 12a10 6.5 0 0 1 -14 6.5'],
+        leo: ['M13 17a4 4 0 1 0 8 0', 'M6 13m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0', 'M9 13v-5a4 4 0 0 1 8 0c0 3 -4 5 -4 9'],
+        virgo: ['M3 4v11', 'M3 8a2.5 2.5 0 0 1 5 0v7', 'M8 8a2.5 2.5 0 0 1 5 0v7', 'M13 10a3.5 3.5 0 0 1 7 0c0 4 -3.5 6.5 -7 9', 'M14 14l5 5'],
+        libra: ['M5 20h14', 'M5 16h5v-1a3 3 0 0 1 4 0v1h5'],
+        escorpio: ['M3 4v11', 'M3 8a2.5 2.5 0 0 1 5 0v7', 'M8 8a2.5 2.5 0 0 1 5 0v7', 'M13 15a3 3 0 0 0 6 0v-2', 'M17 15l2 -2l2 2'],
+        sagitario: ['M4 20l16 -16', 'M13 4h7v7', 'M6.5 12.5l5 5'],
+        capricornio: ['M4 4l4 11l4 -11', 'M12 10a4 4 0 0 1 7 2c0 3 -2 6 -5 6c-2 0 -3 -1.5 -3 -3a2 2 0 0 1 4 0'],
+      };
+
+      function iconoZodiacoSVG(clave) {
+        const paths = ZODIACO_PATHS[clave] || [];
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.8');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        paths.forEach((d) => {
+          const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p.setAttribute('d', d);
+          svg.appendChild(p);
+        });
+        return svg;
+      }
+
+      function zodiacoDe(cumple) {
+        if (typeof cumple !== 'string' || !/^\d{2}-\d{2}$/.test(cumple)) return null;
+        const m = Number(cumple.slice(0, 2));
+        const d = Number(cumple.slice(3, 5));
+        const md = m * 100 + d;
+        if (md >= 120 && md <= 218) return { clave: 'acuario', nombre: 'Acuario' };
+        if (md >= 219 && md <= 320) return { clave: 'piscis', nombre: 'Piscis' };
+        if (md >= 321 && md <= 419) return { clave: 'aries', nombre: 'Aries' };
+        if (md >= 420 && md <= 520) return { clave: 'tauro', nombre: 'Tauro' };
+        if (md >= 521 && md <= 620) return { clave: 'geminis', nombre: 'Géminis' };
+        if (md >= 621 && md <= 722) return { clave: 'cancer', nombre: 'Cáncer' };
+        if (md >= 723 && md <= 822) return { clave: 'leo', nombre: 'Leo' };
+        if (md >= 823 && md <= 922) return { clave: 'virgo', nombre: 'Virgo' };
+        if (md >= 923 && md <= 1022) return { clave: 'libra', nombre: 'Libra' };
+        if (md >= 1023 && md <= 1121) return { clave: 'escorpio', nombre: 'Escorpio' };
+        if (md >= 1122 && md <= 1221) return { clave: 'sagitario', nombre: 'Sagitario' };
+        return { clave: 'capricornio', nombre: 'Capricornio' };
+      }
+
+      function edadDe(cumple, anioStr) {
+        if (!anioStr || typeof cumple !== 'string' || !/^\d{2}-\d{2}$/.test(cumple)) return null;
+        const anio = Number(anioStr);
+        const m = Number(cumple.slice(0, 2));
+        const d = Number(cumple.slice(3, 5));
+        if (!anio || anio < 1900) return null;
+        const hoy = new Date();
+        let edad = hoy.getFullYear() - anio;
+        const mesActual = hoy.getMonth() + 1;
+        if (mesActual < m || (mesActual === m && hoy.getDate() < d)) edad -= 1;
+        return edad >= 0 ? edad : null;
+      }
 
       const toastHost = document.getElementById('toastHost');
       let toastTimer = null;
@@ -1405,6 +1992,68 @@
         aplicarAcentoWeb(acentoElegido);
       }
 
+      function montarTallasEdit() {
+        if (tallasMontadas) return;
+        const frag = document.createDocumentFragment();
+        TALLAS_CONFIG.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'size-edit-row';
+          const lbl = document.createElement('label');
+          lbl.htmlFor = `talla_${item.clave}`;
+          lbl.textContent = item.etiqueta;
+          const inp = document.createElement('input');
+          inp.id = `talla_${item.clave}`;
+          inp.type = 'text';
+          inp.maxLength = 24;
+          inp.placeholder = item.ejemplo;
+          inp.dataset.tallaClave = item.clave;
+          row.appendChild(lbl);
+          row.appendChild(inp);
+          frag.appendChild(row);
+        });
+        sizeEditGrid.replaceChildren(frag);
+        tallasMontadas = true;
+      }
+
+      function rellenarTallasEdit(tallas) {
+        montarTallasEdit();
+        const mapa = tallas && typeof tallas === 'object' && !Array.isArray(tallas) ? tallas : {};
+        sizeEditGrid.querySelectorAll('input[data-talla-clave]').forEach((inp) => {
+          inp.value = mapa[inp.dataset.tallaClave] || '';
+        });
+      }
+
+      function leerTallasEdit() {
+        const res = {};
+        sizeEditGrid.querySelectorAll('input[data-talla-clave]').forEach((inp) => {
+          const val = inp.value.trim();
+          if (val) res[inp.dataset.tallaClave] = val;
+        });
+        return res;
+      }
+
+      function pintarDetalles() {
+        const frag = document.createDocumentFragment();
+        detallesActuales.forEach((texto, idx) => {
+          const row = document.createElement('div');
+          row.className = 'fav-item';
+          const span = document.createElement('span');
+          span.textContent = texto;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-danger btn-xs';
+          del.textContent = 'Quitar';
+          del.addEventListener('click', () => {
+            detallesActuales = detallesActuales.filter((_, i) => i !== idx);
+            pintarDetalles();
+          });
+          row.appendChild(span);
+          row.appendChild(del);
+          frag.appendChild(row);
+        });
+        detailList.replaceChildren(frag);
+      }
+
       function pintarFavoritos() {
         const frag = document.createDocumentFragment();
         favoritosActuales.forEach((item, idx) => {
@@ -1442,15 +2091,22 @@
           const d = Number(p.cumple.slice(3, 5));
           cumpleStr = `${d} ${meses[m - 1] || m}` + (p.cumpleAnio ? ` ${p.cumpleAnio}` : '');
         }
+        const zodiaco = zodiacoDe(p.cumple);
+        const edad = edadDe(p.cumple, p.cumpleAnio);
         const generoStr = p.genero ? (generoMap[p.genero] || p.genero) + (p.genero === 'otro' && pronStr ? ` (${pronStr})` : '') : '';
 
         const items = [
-          { label: 'Cumpleaños', val: cumpleStr },
+          { label: 'Cumpleaños', val: cumpleStr, zodiaco, edad },
           { label: 'Género', val: generoStr },
           { label: 'Color de acento', val: acentoObj.nombre, dot: acentoObj },
-          { label: 'Tallas', val: p.tallas || '' },
           { label: 'Alergias', val: p.alergias || '' },
-          { label: 'Detalles sobre ti', val: p.detalles || '', full: true },
+          { label: 'Dieta e intolerancias', val: p.dieta || '' },
+          { label: 'Cosas a evitar', val: p.evitar || '' },
+          { label: 'Lenguaje del amor', val: MAPAS_PERFIL.lenguajeAmor[p.lenguajeAmor] || '' },
+          { label: 'Metal (joyería)', val: MAPAS_PERFIL.metal[p.metal] || '' },
+          { label: 'Bebida de cabecera', val: MAPAS_PERFIL.bebida[p.bebida] || '' },
+          { label: 'Ritmo diario', val: MAPAS_PERFIL.ritmo[p.ritmo] || '' },
+          { label: 'Datos útiles', val: p.medico || '' },
         ];
 
         items.forEach((item) => {
@@ -1473,10 +2129,123 @@
             val.appendChild(dot);
           }
           val.appendChild(document.createTextNode(item.val || 'Sin especificar'));
+          if (item.edad !== null && item.edad !== undefined) {
+            const ageSpan = document.createElement('span');
+            ageSpan.className = 'zodiac-badge';
+            ageSpan.textContent = `${item.edad} años`;
+            val.appendChild(ageSpan);
+          }
+          if (item.zodiaco) {
+            const zBadge = document.createElement('span');
+            zBadge.className = 'zodiac-badge';
+            zBadge.appendChild(iconoZodiacoSVG(item.zodiaco.clave));
+            zBadge.appendChild(document.createTextNode(item.zodiaco.nombre));
+            val.appendChild(zBadge);
+          }
           box.appendChild(val);
           frag.appendChild(box);
         });
 
+        // Tabla de tallas
+        const tallasBox = document.createElement('div');
+        tallasBox.className = 'info-row full-col';
+        const tallasTop = document.createElement('div');
+        tallasTop.className = 'info-top';
+        const tallasLbl = document.createElement('span');
+        tallasLbl.className = 'info-label';
+        tallasLbl.textContent = 'Tallas';
+        tallasTop.appendChild(tallasLbl);
+        tallasBox.appendChild(tallasTop);
+
+        if (p.tallas && typeof p.tallas === 'object' && !Array.isArray(p.tallas)) {
+          const filas = TALLAS_CONFIG.filter((t) => p.tallas[t.clave]);
+          if (filas.length) {
+            const wrap = document.createElement('div');
+            wrap.className = 'size-table-wrap';
+            const table = document.createElement('table');
+            table.className = 'size-table';
+            const thead = document.createElement('thead');
+            const hr = document.createElement('tr');
+            const th1 = document.createElement('th');
+            th1.textContent = 'Prenda / Accesorio';
+            const th2 = document.createElement('th');
+            th2.style.textAlign = 'right';
+            th2.textContent = 'Talla';
+            hr.appendChild(th1);
+            hr.appendChild(th2);
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            filas.forEach((t) => {
+              const tr = document.createElement('tr');
+              const td1 = document.createElement('td');
+              td1.textContent = t.etiqueta;
+              const td2 = document.createElement('td');
+              td2.textContent = p.tallas[t.clave];
+              tr.appendChild(td1);
+              tr.appendChild(td2);
+              tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            wrap.appendChild(table);
+            tallasBox.appendChild(wrap);
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'info-val is-empty';
+            empty.textContent = 'Sin tallas añadidas';
+            tallasBox.appendChild(empty);
+          }
+        } else if (typeof p.tallas === 'string' && p.tallas.trim()) {
+          const val = document.createElement('div');
+          val.className = 'info-val';
+          val.textContent = p.tallas;
+          tallasBox.appendChild(val);
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'info-val is-empty';
+          empty.textContent = 'Sin tallas añadidas';
+          tallasBox.appendChild(empty);
+        }
+        frag.appendChild(tallasBox);
+
+        // Detalles en tarjetitas
+        const detBox = document.createElement('div');
+        detBox.className = 'info-row full-col';
+        const detTop = document.createElement('div');
+        detTop.className = 'info-top';
+        const detLbl = document.createElement('span');
+        detLbl.className = 'info-label';
+        detLbl.textContent = 'Detalles sobre ti';
+        detTop.appendChild(detLbl);
+        detBox.appendChild(detTop);
+
+        const listaDetalles = Array.isArray(p.detalles)
+          ? p.detalles.map((d) => String(d || '').trim()).filter(Boolean)
+          : (typeof p.detalles === 'string' && p.detalles.trim() ? [p.detalles.trim()] : []);
+
+        if (listaDetalles.length) {
+          const cards = document.createElement('div');
+          cards.className = 'mini-cards';
+          listaDetalles.forEach((texto) => {
+            const card = document.createElement('div');
+            card.className = 'mini-card';
+            const val = document.createElement('span');
+            val.className = 'mini-card-val';
+            val.textContent = texto;
+            card.appendChild(val);
+            cards.appendChild(card);
+          });
+          detBox.appendChild(cards);
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'info-val is-empty';
+          empty.textContent = 'Sin detalles añadidos';
+          detBox.appendChild(empty);
+        }
+        frag.appendChild(detBox);
+
+        // Favoritos en tarjetitas
         const favBox = document.createElement('div');
         favBox.className = 'info-row full-col';
         const favTop = document.createElement('div');
@@ -1489,18 +2258,22 @@
 
         const favs = Array.isArray(p.favoritos) ? p.favoritos.filter((x) => x.clave && x.valor) : [];
         if (favs.length) {
-          const chips = document.createElement('div');
-          chips.className = 'fav-chips';
+          const cards = document.createElement('div');
+          cards.className = 'mini-cards';
           favs.forEach((f) => {
-            const chip = document.createElement('span');
-            chip.className = 'fav-chip';
-            const st = document.createElement('strong');
-            st.textContent = f.clave + ':';
-            chip.appendChild(st);
-            chip.appendChild(document.createTextNode(' ' + f.valor));
-            chips.appendChild(chip);
+            const card = document.createElement('div');
+            card.className = 'mini-card';
+            const k = document.createElement('span');
+            k.className = 'mini-card-key';
+            k.textContent = f.clave;
+            const v = document.createElement('span');
+            v.className = 'mini-card-val';
+            v.textContent = f.valor;
+            card.appendChild(k);
+            card.appendChild(v);
+            cards.appendChild(card);
           });
-          favBox.appendChild(chips);
+          favBox.appendChild(cards);
         } else {
           const empty = document.createElement('div');
           empty.className = 'info-val is-empty';
@@ -1532,9 +2305,20 @@
         profPronombresWrap.hidden = profGenero.value !== 'otro';
         acentoElegido = ACENTOS.some((a) => a.clave === p.acento) ? p.acento : 'cereza';
         pintarAcentos();
-        profTallas.value = p.tallas || '';
+        rellenarTallasEdit(p.tallas);
         profAlergias.value = p.alergias || '';
-        profDetalles.value = p.detalles || '';
+        profDieta.value = p.dieta || '';
+        profEvitar.value = p.evitar || '';
+        profMedico.value = p.medico || '';
+        profLenguajeAmor.value = p.lenguajeAmor || '';
+        profMetal.value = p.metal || '';
+        profBebida.value = p.bebida || '';
+        profRitmo.value = p.ritmo || '';
+        sincronizarSelectsCustom();
+        detallesActuales = Array.isArray(p.detalles)
+          ? p.detalles.map((d) => String(d || '').trim()).filter(Boolean)
+          : (typeof p.detalles === 'string' && p.detalles.trim() ? [p.detalles.trim()] : []);
+        pintarDetalles();
         favoritosActuales = Array.isArray(p.favoritos) ? p.favoritos.map((x) => ({ clave: x.clave || '', valor: x.valor || '' })).filter((x) => x.clave && x.valor) : [];
         pintarFavoritos();
         pintarVistaLecturaPerfil(p);
@@ -2062,6 +2846,14 @@
         profPronombresWrap.hidden = profGenero.value !== 'otro';
       });
 
+      addDetailBtn.addEventListener('click', () => {
+        const texto = detailInput.value.trim();
+        if (!texto) return;
+        detallesActuales.push(texto);
+        detailInput.value = '';
+        pintarDetalles();
+      });
+
       addFavBtn.addEventListener('click', () => {
         const clave = favKey.value.trim();
         const valor = favVal.value.trim();
@@ -2086,6 +2878,11 @@
           return;
         }
 
+        if (detailInput.value.trim()) {
+          detallesActuales.push(detailInput.value.trim());
+          detailInput.value = '';
+          pintarDetalles();
+        }
         if (favKey.value.trim() && favVal.value.trim()) {
           favoritosActuales.push({ clave: favKey.value.trim(), valor: favVal.value.trim() });
           favKey.value = '';
@@ -2105,10 +2902,17 @@
           acento: acentoElegido,
           cumple: diaStr && mesStr ? `${mesStr.padStart(2, '0')}-${diaStr.padStart(2, '0')}` : '',
           cumpleAnio: diaStr && mesStr ? anioStr : '',
-          tallas: profTallas.value.trim(),
+          tallas: leerTallasEdit(),
           alergias: profAlergias.value.trim(),
-          detalles: profDetalles.value.trim(),
-          favoritos: favoritosActuales,
+          dieta: profDieta.value.trim(),
+          evitar: profEvitar.value.trim(),
+          medico: profMedico.value.trim(),
+          lenguajeAmor: profLenguajeAmor.value,
+          metal: profMetal.value,
+          bebida: profBebida.value,
+          ritmo: profRitmo.value,
+          detalles: [...detallesActuales],
+          favoritos: [...favoritosActuales],
           perfilU: ahora,
         };
 
