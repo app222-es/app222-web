@@ -10,12 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0F090D;
-      --card: rgba(24, 15, 21, 0.88);
-      --card-solid: #180F15;
+      --card: rgba(36, 22, 31, 0.78);
+      --card-solid: #24161F;
+      --surface: rgba(255, 245, 248, 0.045);
       --ink: #F5EAEF;
-      --muted: #A8919C;
-      --line: #38242F;
+      --muted: #B6A1AC;
+      --line: rgba(245, 234, 239, 0.12);
       --accent: #F26484;
       --accent2: #F78163;
       --accent3: #FFA04D;
@@ -223,67 +225,191 @@
     .lead { margin: 0 0 28px; font-size: 15px; color: var(--muted); }
 
     .account-hero {
-      display: flex;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 38px;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 22px;
-      padding: 28px 30px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.40);
+      padding: 6px 0 32px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--line);
       animation: fadeUp .45s cubic-bezier(.22, 1, .36, 1) both;
     }
-    .account-hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 10%;
-      right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), var(--accent3), transparent);
-      opacity: 0.7;
-    }
-    .account-hero::after {
-      content: '✦';
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      font-size: 13px;
-      color: var(--muted);
-      opacity: 0.35;
-      pointer-events: none;
-    }
-    .account-id {
+    .hero-media {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
+    }
+    .avatar-stage {
+      position: relative;
+      width: 156px;
+      height: 156px;
     }
     .avatar-btn {
       position: relative;
-      width: 82px;
-      height: 82px;
+      width: 156px;
+      height: 156px;
       padding: 0;
-      border: 2px solid rgba(242, 100, 132, 0.45);
+      border: 2px solid rgba(242, 100, 132, 0.5);
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-      color: #0F090D;
+      color: var(--on-accent, #0F090D);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 50px;
       font-weight: 600;
       flex-shrink: 0;
       cursor: pointer;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(242, 100, 132, 0.28);
+      box-shadow: 0 18px 46px var(--accent-glow, rgba(242, 100, 132, 0.30));
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
+    .avatar-pencil {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: var(--card-solid);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+    .avatar-pencil:hover {
+      transform: scale(1.08);
+      background: var(--accent);
+      color: var(--on-accent, #0F090D);
+    }
+    .hero-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .account-hero h1 { margin: 0; font-size: clamp(30px, 4vw, 42px); font-weight: 400; line-height: 1.1; }
+    .hero-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 28px;
+    }
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px 2px;
+      border-bottom: 1px solid rgba(245, 234, 239, 0.08);
+      min-width: 0;
+    }
+    .info-row.full-col { grid-column: 1 / -1; }
+    .info-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .info-label {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .info-val {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-val.is-empty { color: var(--muted); font-weight: 400; }
+    .icon-edit-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .icon-edit-btn:hover {
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--line);
+    }
+    .inline-edit {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .inline-action {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .inline-action input { flex: 1; min-width: 160px; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .panel-head h2 { margin: 0; }
+    .profile-read-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .fav-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 13px;
+    }
+    .fav-chip strong { color: var(--muted); font-weight: 500; }
+    .photo-slot.is-add {
+      border-style: dashed;
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .photo-slot.is-add:hover { border-color: var(--accent); color: var(--accent); }
     .avatar-btn:hover {
       transform: scale(1.03);
       border-color: var(--accent);
@@ -334,6 +460,13 @@
       border-radius: 50%;
       background: var(--sage);
     }
+    .hero-photos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+    }
     .photo-actions {
       display: flex;
       flex-wrap: wrap;
@@ -350,22 +483,45 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.42fr) minmax(290px, 0.92fr);
+      gap: 24px;
+      margin-top: 0;
+      align-items: start;
+    }
+    .side-stack {
+      display: flex;
+      flex-direction: column;
       gap: 20px;
-      margin-top: 20px;
     }
     .panel {
       position: relative;
       z-index: 1;
       overflow: hidden;
-      background: var(--card);
+      background: rgba(255, 245, 248, 0.032);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 28px 28px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+      padding: 26px 28px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 48px rgba(0, 0, 0, 0.22);
     }
+    .danger-disclosure {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .danger-disclosure summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--danger);
+      font-weight: 500;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .danger-disclosure summary::-webkit-details-marker { display: none; }
+    .danger-disclosure[open] summary { margin-bottom: 10px; }
     .panel::before {
       content: '';
       position: absolute;
@@ -397,25 +553,40 @@
     label { display: block; font-size: 13px; color: var(--muted); margin: 16px 0 6px; }
     label:first-of-type { margin-top: 0; }
     .input-wrap { position: relative; }
-    input {
+    input, select, textarea {
       width: 100%;
-      padding: 13px 15px;
+      padding: 12px 14px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(15, 9, 13, 0.85);
+      background: var(--surface);
       color: var(--ink);
       font: inherit;
       font-size: 14.5px;
+      line-height: 1.4;
       outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    input:focus {
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A8919C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(242, 100, 132, 0.14);
+      box-shadow: 0 0 0 3px var(--accent-glow, rgba(242, 100, 132, 0.16));
     }
-    input::placeholder {
-      color: rgba(168, 145, 156, 0.36);
+    input::placeholder, textarea::placeholder {
+      color: rgba(168, 145, 156, 0.38);
       opacity: 1;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.45;
     }
     .toggle-pass {
       position: absolute;
@@ -459,9 +630,9 @@
       background-origin: border-box;
       background-clip: border-box;
       background-repeat: no-repeat;
-      color: #0F090D;
+      color: var(--on-accent, #0F090D);
       font-weight: 600;
-      box-shadow: 0 10px 26px rgba(242, 100, 132, 0.22);
+      box-shadow: 0 10px 26px var(--accent-glow, rgba(242, 100, 132, 0.22));
     }
     .btn-primary:hover:not(:disabled) { opacity: 0.94; }
     .btn-ghost { background: var(--card-solid); border-color: var(--line); color: var(--ink); }
@@ -470,28 +641,191 @@
     .btn-danger:hover:not(:disabled) { border-color: var(--danger); background: rgba(224, 82, 99, 0.08); }
 
     .msg {
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: rgba(15, 9, 13, 0.78);
+      margin-top: 12px;
+      padding: 2px 2px;
       font-size: 13.5px;
-      color: var(--ink);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .msg.error { border-color: rgba(224, 82, 99, 0.6); color: #F5A3AE; }
+    .msg.error { color: #F5A3AE; }
+
+    .toast-host {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 80;
+      pointer-events: none;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+    }
+    .toast {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(24, 15, 21, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      animation: fadeUp .24s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 10px rgba(132, 195, 165, 0.6);
+      flex-shrink: 0;
+    }
+    .toast.is-error { border-color: rgba(224, 82, 99, 0.55); }
+    .toast.is-error .toast-dot {
+      background: var(--danger);
+      box-shadow: 0 0 10px rgba(224, 82, 99, 0.6);
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 4px 0 14px;
+    }
+    .section-sep {
+      height: 1px;
+      background: var(--line);
+      margin: 22px 0 18px;
+      opacity: 0.75;
+    }
 
     .spaces { list-style: none; padding: 0; margin: 12px 0 0; }
     .spaces li {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 12px 14px;
       margin-top: 8px;
       border-radius: 14px;
       border: 1px solid var(--line);
-      background: rgba(15, 9, 13, 0.6);
+      background: var(--surface);
       color: var(--ink);
       font-size: 14px;
+    }
+    .space-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .space-sub { color: var(--muted); font-size: 12.5px; }
+    .space-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-xs { padding: 5px 10px; border-radius: 10px; font-size: 12px; }
+
+    .photo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .photo-slot {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: var(--card-solid);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    .photo-slot:not(.is-main):not(.is-add) { cursor: pointer; }
+    .photo-slot:not(.is-main):not(.is-add):hover { transform: translateY(-2px); border-color: var(--accent); }
+    .photo-slot.is-main { border-color: var(--accent); box-shadow: 0 0 14px var(--accent-glow, rgba(242, 100, 132, 0.28)); }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-slot-star {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(15, 9, 13, 0.84);
+      color: var(--accent);
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .photo-slot-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 9, 13, 0.82);
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-slot-del:hover { border-color: var(--danger); color: var(--danger); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .form-grid > div > label { margin: 0 0 7px; }
+    .form-grid .full-col { grid-column: 1 / -1; }
+    .cumple-row { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 10px; }
+
+    .accent-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .accent-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .2s ease, transform .15s ease;
+    }
+    .accent-pill:hover { transform: translateY(-1px); border-color: rgba(242, 100, 132, 0.55); }
+    .accent-pill.is-active { border-color: var(--accent); background: rgba(242, 100, 132, 0.12); font-weight: 500; }
+    .accent-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.2); }
+
+    .fav-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .fav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+    .fav-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .accent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fav-add { grid-template-columns: 1fr; }
     }
     .space-tag {
       display: inline-flex;
@@ -509,6 +843,11 @@
 
     @media (max-width: 860px) {
       .login-stage { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; gap: 28px; }
+      .account-hero { grid-template-columns: 1fr; gap: 24px; justify-items: center; text-align: left; }
+      .hero-identity { width: 100%; }
+      .avatar-stage, .avatar-btn { width: 126px; height: 126px; }
+      .hero-fields, .profile-read-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
       .grid { grid-template-columns: 1fr; }
@@ -578,61 +917,224 @@
 
     <section id="accountView" hidden>
       <div class="account-hero">
-        <div class="account-id">
-          <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Cambiar foto de perfil" title="Cambiar foto de perfil">
-            <span id="accountAvatar">2</span>
-            <img id="accountPhoto" alt="Foto de perfil" hidden />
-            <span class="avatar-overlay" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                <circle cx="12" cy="13" r="3" />
+        <div class="hero-media">
+          <div class="avatar-stage">
+            <button type="button" class="avatar-btn" id="avatarBtn" aria-label="Cambiar foto de perfil" title="Añadir o cambiar foto">
+              <span id="accountAvatar">2</span>
+              <img id="accountPhoto" alt="Foto de perfil" hidden />
+              <span class="avatar-overlay" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                  <path d="m15 5 4 4" />
+                </svg>
+              </span>
+            </button>
+            <button type="button" class="avatar-pencil" id="pencilBtn" aria-label="Editar fotos" title="Añadir o cambiar fotos">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                <path d="m15 5 4 4" />
               </svg>
-            </span>
-          </button>
-          <input id="photoInput" type="file" accept="image/*" hidden />
-          <div>
-            <h1 class="serif" id="accountTitle">Tu cuenta</h1>
-            <p class="lead" id="accountSubtitle">Cargando tus datos…</p>
-            <div class="account-meta">
-              <span class="sync-pill"><span class="sync-pill-dot"></span>Sincronizada con la app</span>
+            </button>
+          </div>
+          <input id="photoInput" type="file" accept="image/*" multiple hidden />
+          <div id="photoGallery" class="photo-gallery"></div>
+        </div>
+
+        <div class="hero-identity">
+          <div class="hero-head">
+            <div>
+              <h1 class="serif" id="accountTitle">Tu cuenta</h1>
+            </div>
+            <div class="account-meta" style="margin-top: 0;">
+              <span class="sync-pill"><span class="sync-pill-dot"></span>Sincronizada</span>
             </div>
           </div>
-        </div>
-        <div class="photo-actions">
-          <button class="btn btn-ghost btn-sm" type="button" id="changePhotoBtn">Cambiar foto</button>
-          <button class="btn btn-danger btn-sm" type="button" id="removePhotoBtn" hidden>Quitar</button>
+
+          <div class="hero-fields">
+            <div class="info-row">
+              <div class="info-top">
+                <span class="info-label">Nombre visible</span>
+                <button type="button" class="icon-edit-btn" id="editNameBtn" aria-label="Editar nombre visible" title="Editar nombre">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                </button>
+              </div>
+              <div class="info-val" id="valNombre">Sin definir</div>
+              <div class="inline-edit" id="editNameBox" hidden>
+                <div class="inline-action">
+                  <input id="profNombre" type="text" maxlength="30" placeholder="Tu nombre" />
+                  <button class="btn btn-primary btn-sm" type="button" id="saveNameBtn">Guardar</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="cancelNameBtn">Cancelar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-top">
+                <span class="info-label">Usuario</span>
+                <button type="button" class="icon-edit-btn" id="editUserBtn" aria-label="Cambiar usuario" title="Cambiar usuario">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                </button>
+              </div>
+              <div class="info-val" id="valUsuario">—</div>
+              <div class="inline-edit" id="editUserBox" hidden>
+                <div class="inline-action">
+                  <input id="accountUserInput" type="text" maxlength="21" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="tu_usuario" />
+                  <button class="btn btn-primary btn-sm" type="button" id="saveUserBtn">Guardar</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="cancelUserBtn">Cancelar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-top">
+                <span class="info-label">Correo electrónico</span>
+                <button type="button" class="icon-edit-btn" id="editEmailBtn" aria-label="Cambiar correo" title="Cambiar correo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                </button>
+              </div>
+              <div class="info-val" id="valCorreo">—</div>
+              <div class="inline-edit" id="editEmailBox" hidden>
+                <div class="inline-action">
+                  <input id="accountEmailInput" type="email" maxlength="254" placeholder="correo@example.es" />
+                  <button class="btn btn-primary btn-sm" type="button" id="saveEmailBtn">Guardar</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="cancelEmailBtn">Cancelar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-top">
+                <span class="info-label">Contraseña</span>
+                <button type="button" class="icon-edit-btn" id="editPassBtn" aria-label="Cambiar contraseña" title="Cambiar contraseña">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                </button>
+              </div>
+              <div class="info-val" id="valPass">••••••••••••</div>
+              <div class="inline-edit" id="passDrawer" hidden>
+                <form id="passwordForm">
+                  <div class="inline-edit">
+                    <input id="newPass" type="password" autocomplete="new-password" maxlength="72" placeholder="Nueva contraseña (mín. 6, letras y números)" />
+                    <input id="confirmPass" type="password" autocomplete="new-password" maxlength="72" placeholder="Repite la contraseña" />
+                    <div class="inline-action">
+                      <button class="btn btn-primary btn-sm" type="submit" id="savePassBtn">Guardar</button>
+                      <button class="btn btn-ghost btn-sm" type="button" id="cancelPassBtn">Cancelar</button>
+                    </div>
+                  </div>
+                </form>
+                <div class="msg" id="passMsg" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg" id="accountMsg" hidden></div>
         </div>
       </div>
 
       <div class="grid">
         <div class="panel">
-          <h2>Tus espacios</h2>
-          <p id="spacesSummary">Cargando espacios…</p>
-          <ul class="spaces" id="spacesList"></ul>
-        </div>
-
-        <div class="panel">
-          <h2>Tus datos</h2>
-          <p>Descarga una copia en JSON con tu perfil, tu usuario y todo el contenido de tus espacios.</p>
-          <div class="btn-row">
-            <button class="btn btn-primary" type="button" id="downloadBtn">Descargar mis datos (.json)</button>
+          <div class="panel-head">
+            <div>
+              <h2>Tu perfil</h2>
+              <p style="margin: 4px 0 0;">Tu ficha visible para tu pareja o amistad.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="editProfileBtn" style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+              Editar perfil
+            </button>
           </div>
+
+          <div id="profileReadView" class="profile-read-grid"></div>
+
+          <form id="profileForm" hidden>
+            <div class="section-kicker">Datos personales</div>
+            <div class="form-grid">
+              <div>
+                <label>Cumpleaños</label>
+                <div class="cumple-row">
+                  <input id="profDia" type="number" min="1" max="31" placeholder="Día" />
+                  <input id="profMes" type="number" min="1" max="12" placeholder="Mes" />
+                  <input id="profAnio" type="number" min="1900" max="2100" placeholder="Año (opc.)" />
+                </div>
+              </div>
+              <div>
+                <label for="profGenero">Género</label>
+                <select id="profGenero">
+                  <option value="">Sin especificar</option>
+                  <option value="mujer">Mujer</option>
+                  <option value="hombre">Hombre</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div id="profPronombresWrap" hidden>
+                <label for="profPronombres">Pronombres</label>
+                <input id="profPronombres" type="text" maxlength="40" placeholder="elle, el/la..." />
+              </div>
+              <div class="full-col">
+                <label>Color de acento</label>
+                <div id="accentPicker" class="accent-grid"></div>
+              </div>
+            </div>
+            <div class="section-sep"></div>
+            <div class="section-kicker">Detalles y gustos</div>
+            <div class="form-grid">
+              <div>
+                <label for="profTallas">Tallas</label>
+                <input id="profTallas" type="text" maxlength="120" placeholder="Camiseta, calzado, anillo..." />
+              </div>
+              <div>
+                <label for="profAlergias">Alergias</label>
+                <input id="profAlergias" type="text" maxlength="120" placeholder="Frutos secos, polen..." />
+              </div>
+              <div class="full-col">
+                <label for="profDetalles">Detalles sobre ti</label>
+                <textarea id="profDetalles" maxlength="300" placeholder="Cosas que te gustan, manías, pistas para regalos..."></textarea>
+              </div>
+              <div class="full-col">
+                <label>Favoritos</label>
+                <div id="favList" class="fav-list"></div>
+                <div class="fav-add">
+                  <input id="favKey" type="text" maxlength="30" placeholder="Categoría (ej. Color)" />
+                  <input id="favVal" type="text" maxlength="60" placeholder="Valor (ej. Verde)" />
+                  <button class="btn btn-ghost btn-sm" type="button" id="addFavBtn">Añadir</button>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top: 22px;">
+              <button class="btn btn-primary" type="submit" id="saveProfileBtn">Guardar cambios</button>
+              <button class="btn btn-ghost" type="button" id="cancelProfileBtn">Cancelar</button>
+            </div>
+          </form>
+          <div class="msg" id="profileMsg" hidden></div>
         </div>
 
-        <div class="panel full danger-zone">
-          <h2>Eliminar mi cuenta</h2>
-          <p>Se cierran todos tus espacios y se borran de forma permanente tu usuario y todo lo compartido. No se puede deshacer.</p>
-          <label for="confirmDelete">Escribe <strong>ELIMINAR</strong> para confirmar</label>
-          <div class="btn-row" style="align-items: center;">
-            <input id="confirmDelete" type="text" placeholder="ELIMINAR" autocomplete="off" style="max-width: 240px;" />
-            <button class="btn btn-danger" type="button" id="deleteBtn">Eliminar mi cuenta</button>
+        <div class="side-stack">
+          <div class="panel">
+            <h2>Tus espacios</h2>
+            <p id="spacesSummary">Cargando espacios…</p>
+            <ul class="spaces" id="spacesList"></ul>
+          </div>
+
+          <div class="panel">
+            <h2>Datos y cuenta</h2>
+            <p>Descarga una copia en JSON con tu perfil, tu usuario y todo el contenido de tus espacios.</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" id="downloadBtn">Descargar mis datos (.json)</button>
+            </div>
+            <details class="danger-disclosure">
+              <summary>Eliminar mi cuenta permanemente…</summary>
+              <p style="margin-bottom: 10px; font-size: 13px;">Se cierran todos tus espacios y se borran de forma permanente tu usuario y todo lo compartido. No se puede deshacer.</p>
+              <label for="confirmDelete" style="margin-top: 0;">Escribe <strong>ELIMINAR</strong> para confirmar</label>
+              <div class="btn-row" style="align-items: center;">
+                <input id="confirmDelete" type="text" placeholder="ELIMINAR" autocomplete="off" style="flex: 1; min-width: 140px;" />
+                <button class="btn btn-danger btn-sm" type="button" id="deleteBtn">Eliminar</button>
+              </div>
+            </details>
           </div>
         </div>
       </div>
-
-      <div class="msg" id="accountMsg" hidden></div>
     </section>
   </main>
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -649,13 +1151,35 @@
       const loginMsg = document.getElementById('loginMsg');
       const accountMsg = document.getElementById('accountMsg');
       const accountTitle = document.getElementById('accountTitle');
-      const accountSubtitle = document.getElementById('accountSubtitle');
       const accountAvatar = document.getElementById('accountAvatar');
       const accountPhoto = document.getElementById('accountPhoto');
       const avatarBtn = document.getElementById('avatarBtn');
-      const changePhotoBtn = document.getElementById('changePhotoBtn');
-      const removePhotoBtn = document.getElementById('removePhotoBtn');
+      const pencilBtn = document.getElementById('pencilBtn');
       const photoInput = document.getElementById('photoInput');
+      const valNombre = document.getElementById('valNombre');
+      const editNameBtn = document.getElementById('editNameBtn');
+      const editNameBox = document.getElementById('editNameBox');
+      const saveNameBtn = document.getElementById('saveNameBtn');
+      const cancelNameBtn = document.getElementById('cancelNameBtn');
+      const valUsuario = document.getElementById('valUsuario');
+      const editUserBtn = document.getElementById('editUserBtn');
+      const editUserBox = document.getElementById('editUserBox');
+      const accountUserInput = document.getElementById('accountUserInput');
+      const saveUserBtn = document.getElementById('saveUserBtn');
+      const cancelUserBtn = document.getElementById('cancelUserBtn');
+      const valCorreo = document.getElementById('valCorreo');
+      const editEmailBtn = document.getElementById('editEmailBtn');
+      const editEmailBox = document.getElementById('editEmailBox');
+      const accountEmailInput = document.getElementById('accountEmailInput');
+      const saveEmailBtn = document.getElementById('saveEmailBtn');
+      const cancelEmailBtn = document.getElementById('cancelEmailBtn');
+      const valPass = document.getElementById('valPass');
+      const editPassBtn = document.getElementById('editPassBtn');
+      const passDrawer = document.getElementById('passDrawer');
+      const cancelPassBtn = document.getElementById('cancelPassBtn');
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      const cancelProfileBtn = document.getElementById('cancelProfileBtn');
+      const profileReadView = document.getElementById('profileReadView');
       const toggleClave = document.getElementById('toggleClave');
       const claveInput = document.getElementById('clave');
       const spacesSummary = document.getElementById('spacesSummary');
@@ -665,11 +1189,92 @@
       const headerLogout = document.getElementById('headerLogout');
       const deleteBtn = document.getElementById('deleteBtn');
       const confirmDelete = document.getElementById('confirmDelete');
+      const photoGallery = document.getElementById('photoGallery');
+      const profileForm = document.getElementById('profileForm');
+      const profNombre = document.getElementById('profNombre');
+      const profDia = document.getElementById('profDia');
+      const profMes = document.getElementById('profMes');
+      const profAnio = document.getElementById('profAnio');
+      const profGenero = document.getElementById('profGenero');
+      const profPronombresWrap = document.getElementById('profPronombresWrap');
+      const profPronombres = document.getElementById('profPronombres');
+      const accentPicker = document.getElementById('accentPicker');
+      const profTallas = document.getElementById('profTallas');
+      const profAlergias = document.getElementById('profAlergias');
+      const profDetalles = document.getElementById('profDetalles');
+      const favList = document.getElementById('favList');
+      const favKey = document.getElementById('favKey');
+      const favVal = document.getElementById('favVal');
+      const addFavBtn = document.getElementById('addFavBtn');
+      const saveProfileBtn = document.getElementById('saveProfileBtn');
+      const profileMsg = document.getElementById('profileMsg');
+      const passwordForm = document.getElementById('passwordForm');
+      const newPass = document.getElementById('newPass');
+      const confirmPass = document.getElementById('confirmPass');
+      const savePassBtn = document.getElementById('savePassBtn');
+      const passMsg = document.getElementById('passMsg');
+
+      const ACENTOS = [
+        { clave: 'cereza', nombre: 'Cherry Champagne', c1: '#E84A6A', c2: '#F07154', c3: '#F79A4B', sobre: '#0F090D', glow: 'rgba(232, 74, 106, 0.22)' },
+        { clave: 'coquette', nombre: 'Blush Silk', c1: '#F7CADB', c2: '#FBE5EE', c3: '#FFF8FA', sobre: '#24141D', glow: 'rgba(247, 202, 219, 0.20)' },
+        { clave: 'salvia', nombre: 'Sage Mist', c1: '#7FC9A0', c2: '#6AC4B8', c3: '#74B8D4', sobre: '#0F090D', glow: 'rgba(127, 201, 160, 0.22)' },
+        { clave: 'selva_sol', nombre: 'Citrus Moss', c1: '#47D17E', c2: '#9FE352', c3: '#F5D547', sobre: '#09110C', glow: 'rgba(71, 209, 126, 0.22)' },
+        { clave: 'zafiro', nombre: 'Sapphire Velvet', c1: '#7EA8F2', c2: '#94B9F7', c3: '#B5CEFC', sobre: '#0F090D', glow: 'rgba(126, 168, 242, 0.22)' },
+        { clave: 'cromo', nombre: 'Liquid Chrome', c1: '#EAEEF7', c2: '#CBD3E6', c3: '#A5B0CC', sobre: '#0F090D', glow: 'rgba(234, 238, 247, 0.18)' },
+        { clave: 'ciruela_lima', nombre: 'Plum Acid', c1: '#C595EA', c2: '#BFC2A4', c3: '#B2DE66', sobre: '#0F090D', glow: 'rgba(197, 149, 234, 0.22)' },
+        { clave: 'rojo_negro', nombre: 'Crimson Noir', c1: '#FF1F38', c2: '#D9162D', c3: '#593C44', sobre: '#FFFFFF', glow: 'rgba(255, 31, 56, 0.24)' },
+      ];
+
+      function aplicarAcentoWeb(clave) {
+        const item = ACENTOS.find((a) => a.clave === clave) || ACENTOS[0];
+        const root = document.documentElement.style;
+        root.setProperty('--accent', item.c1);
+        root.setProperty('--accent2', item.c2);
+        root.setProperty('--accent3', item.c3);
+        root.setProperty('--on-accent', item.sobre);
+        root.setProperty('--accent-glow', item.glow);
+      }
 
       let cacheExport = null;
       let estadoCuenta = null;
+      let acentoElegido = 'cereza';
+      let favoritosActuales = [];
+      let realtimeCanal = null;
+      let realtimeTimer = null;
+      let ultimaEscrituraLocal = 0;
+      let acentosMontados = false;
+
+      const toastHost = document.getElementById('toastHost');
+      let toastTimer = null;
+
+      function mostrarToast(texto, esError) {
+        clearTimeout(toastTimer);
+        if (!texto) {
+          toastHost.replaceChildren();
+          return;
+        }
+        const toast = document.createElement('div');
+        toast.className = 'toast' + (esError ? ' is-error' : '');
+        const dot = document.createElement('span');
+        dot.className = 'toast-dot';
+        const span = document.createElement('span');
+        span.textContent = texto;
+        toast.appendChild(dot);
+        toast.appendChild(span);
+        toast.addEventListener('click', () => {
+          clearTimeout(toastTimer);
+          toastHost.replaceChildren();
+        });
+        toastHost.replaceChildren(toast);
+        toastTimer = setTimeout(() => toastHost.replaceChildren(), 3600);
+      }
 
       function mostrarMsg(el, texto, esError) {
+        if (el === accountMsg || el === profileMsg) {
+          el.hidden = true;
+          if (texto) mostrarToast(texto, esError);
+          return;
+        }
         el.textContent = texto;
         el.classList.toggle('error', Boolean(esError));
         el.hidden = !texto;
@@ -703,19 +1308,248 @@
         document.title = nombreUsuario ? `@${nombreUsuario} — 222` : 'Mi cuenta — 222';
       }
 
-      function pintarAvatar(fotoUri, inicial) {
-        if (fotoUri) {
-          accountPhoto.src = fotoUri;
+      function pintarAvatar(fotosLista, inicial) {
+        const principal = fotosLista[0] || '';
+        if (principal) {
+          accountPhoto.src = principal;
           accountPhoto.hidden = false;
           accountAvatar.hidden = true;
-          removePhotoBtn.hidden = false;
         } else {
           accountPhoto.removeAttribute('src');
           accountPhoto.hidden = true;
           accountAvatar.textContent = inicial || '2';
           accountAvatar.hidden = false;
-          removePhotoBtn.hidden = true;
         }
+        pintarGaleriaFotos(fotosLista);
+      }
+
+      function pintarGaleriaFotos(fotosLista) {
+        const frag = document.createDocumentFragment();
+        photoGallery.hidden = false;
+        fotosLista.forEach((uri, idx) => {
+          const slot = document.createElement('div');
+          slot.className = 'photo-slot' + (idx === 0 ? ' is-main' : '');
+
+          const img = document.createElement('img');
+          img.src = uri;
+          img.alt = idx === 0 ? 'Foto principal' : `Foto ${idx + 1}`;
+          slot.appendChild(img);
+
+          if (idx === 0) {
+            const star = document.createElement('span');
+            star.className = 'photo-slot-star';
+            star.textContent = '★';
+            star.title = 'Foto principal';
+            slot.appendChild(star);
+          } else {
+            slot.title = 'Pulsa para hacerla principal';
+            slot.addEventListener('click', () => {
+              const reordenadas = [uri, ...fotosLista.filter((_, i) => i !== idx)];
+              guardarFotosEnCuenta(reordenadas, 'Foto principal actualizada.');
+            });
+          }
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'photo-slot-del';
+          del.setAttribute('aria-label', 'Quitar foto');
+          del.textContent = '×';
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const siguientes = fotosLista.filter((_, i) => i !== idx);
+            guardarFotosEnCuenta(siguientes, siguientes.length ? 'Foto eliminada y sincronizada.' : 'Fotos de perfil eliminadas y sincronizadas.');
+          });
+          slot.appendChild(del);
+          frag.appendChild(slot);
+        });
+        for (let i = fotosLista.length; i < 3; i += 1) {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'photo-slot is-add';
+          addBtn.setAttribute('aria-label', 'Añadir foto');
+          addBtn.title = 'Añadir foto';
+          addBtn.textContent = '+';
+          addBtn.addEventListener('click', () => photoInput.click());
+          frag.appendChild(addBtn);
+        }
+        photoGallery.replaceChildren(frag);
+      }
+
+      function pintarAcentos() {
+        if (!acentosMontados) {
+          const frag = document.createDocumentFragment();
+          ACENTOS.forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'accent-pill';
+            btn.dataset.clave = item.clave;
+            const dot = document.createElement('span');
+            dot.className = 'accent-dot';
+            dot.style.background = `linear-gradient(135deg, ${item.c1}, ${item.c2}, ${item.c3})`;
+            const txt = document.createElement('span');
+            txt.textContent = item.nombre;
+            btn.appendChild(dot);
+            btn.appendChild(txt);
+            btn.addEventListener('click', () => {
+              acentoElegido = item.clave;
+              pintarAcentos();
+            });
+            frag.appendChild(btn);
+          });
+          accentPicker.replaceChildren(frag);
+          acentosMontados = true;
+        }
+        accentPicker.querySelectorAll('.accent-pill').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.clave === acentoElegido);
+        });
+        aplicarAcentoWeb(acentoElegido);
+      }
+
+      function pintarFavoritos() {
+        const frag = document.createDocumentFragment();
+        favoritosActuales.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'fav-item';
+          const span = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = item.clave + ': ';
+          span.appendChild(strong);
+          span.appendChild(document.createTextNode(item.valor));
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-danger btn-xs';
+          del.textContent = 'Quitar';
+          del.addEventListener('click', () => {
+            favoritosActuales = favoritosActuales.filter((_, i) => i !== idx);
+            pintarFavoritos();
+          });
+          row.appendChild(span);
+          row.appendChild(del);
+          frag.appendChild(row);
+        });
+        favList.replaceChildren(frag);
+      }
+
+      function pintarVistaLecturaPerfil(p) {
+        const frag = document.createDocumentFragment();
+        const acentoObj = ACENTOS.find((a) => a.clave === (p.acento || 'cereza')) || ACENTOS[0];
+        const generoMap = { mujer: 'Mujer', hombre: 'Hombre', otro: 'Otro' };
+        const pronStr = Array.isArray(p.pronombres) ? p.pronombres.join(', ') : (p.pronombres || '');
+        let cumpleStr = '';
+        if (typeof p.cumple === 'string' && /^\d{2}-\d{2}$/.test(p.cumple)) {
+          const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+          const m = Number(p.cumple.slice(0, 2));
+          const d = Number(p.cumple.slice(3, 5));
+          cumpleStr = `${d} ${meses[m - 1] || m}` + (p.cumpleAnio ? ` ${p.cumpleAnio}` : '');
+        }
+        const generoStr = p.genero ? (generoMap[p.genero] || p.genero) + (p.genero === 'otro' && pronStr ? ` (${pronStr})` : '') : '';
+
+        const items = [
+          { label: 'Cumpleaños', val: cumpleStr },
+          { label: 'Género', val: generoStr },
+          { label: 'Color de acento', val: acentoObj.nombre, dot: acentoObj },
+          { label: 'Tallas', val: p.tallas || '' },
+          { label: 'Alergias', val: p.alergias || '' },
+          { label: 'Detalles sobre ti', val: p.detalles || '', full: true },
+        ];
+
+        items.forEach((item) => {
+          const box = document.createElement('div');
+          box.className = 'info-row' + (item.full ? ' full-col' : '');
+          const top = document.createElement('div');
+          top.className = 'info-top';
+          const lbl = document.createElement('span');
+          lbl.className = 'info-label';
+          lbl.textContent = item.label;
+          top.appendChild(lbl);
+          box.appendChild(top);
+
+          const val = document.createElement('div');
+          val.className = 'info-val' + (!item.val ? ' is-empty' : '');
+          if (item.dot) {
+            const dot = document.createElement('span');
+            dot.className = 'accent-dot';
+            dot.style.background = `linear-gradient(135deg, ${item.dot.c1}, ${item.dot.c2}, ${item.dot.c3})`;
+            val.appendChild(dot);
+          }
+          val.appendChild(document.createTextNode(item.val || 'Sin especificar'));
+          box.appendChild(val);
+          frag.appendChild(box);
+        });
+
+        const favBox = document.createElement('div');
+        favBox.className = 'info-row full-col';
+        const favTop = document.createElement('div');
+        favTop.className = 'info-top';
+        const favLbl = document.createElement('span');
+        favLbl.className = 'info-label';
+        favLbl.textContent = 'Favoritos';
+        favTop.appendChild(favLbl);
+        favBox.appendChild(favTop);
+
+        const favs = Array.isArray(p.favoritos) ? p.favoritos.filter((x) => x.clave && x.valor) : [];
+        if (favs.length) {
+          const chips = document.createElement('div');
+          chips.className = 'fav-chips';
+          favs.forEach((f) => {
+            const chip = document.createElement('span');
+            chip.className = 'fav-chip';
+            const st = document.createElement('strong');
+            st.textContent = f.clave + ':';
+            chip.appendChild(st);
+            chip.appendChild(document.createTextNode(' ' + f.valor));
+            chips.appendChild(chip);
+          });
+          favBox.appendChild(chips);
+        } else {
+          const empty = document.createElement('div');
+          empty.className = 'info-val is-empty';
+          empty.textContent = 'Sin favoritos añadidos';
+          favBox.appendChild(empty);
+        }
+        frag.appendChild(favBox);
+        profileReadView.replaceChildren(frag);
+      }
+
+      function nombreVisibleDe(p) {
+        return (p && p.nombre) || estadoCuenta?.usuario || 'Sin definir';
+      }
+
+      function rellenarFormularioPerfil(p) {
+        const nombreMostrado = nombreVisibleDe(p);
+        profNombre.value = p.nombre || '';
+        valNombre.textContent = nombreMostrado;
+        valNombre.classList.toggle('is-empty', nombreMostrado === 'Sin definir');
+        if (estadoCuenta) {
+          accountTitle.textContent = p.nombre || estadoCuenta.usuario || 'Tu cuenta';
+        }
+        const cumple = typeof p.cumple === 'string' && /^\d{2}-\d{2}$/.test(p.cumple) ? p.cumple : '';
+        profMes.value = cumple ? String(Number(cumple.slice(0, 2))) : '';
+        profDia.value = cumple ? String(Number(cumple.slice(3, 5))) : '';
+        profAnio.value = p.cumpleAnio || '';
+        profGenero.value = p.genero || '';
+        profPronombres.value = Array.isArray(p.pronombres) ? p.pronombres.join(' ') : (p.pronombres || '');
+        profPronombresWrap.hidden = profGenero.value !== 'otro';
+        acentoElegido = ACENTOS.some((a) => a.clave === p.acento) ? p.acento : 'cereza';
+        pintarAcentos();
+        profTallas.value = p.tallas || '';
+        profAlergias.value = p.alergias || '';
+        profDetalles.value = p.detalles || '';
+        favoritosActuales = Array.isArray(p.favoritos) ? p.favoritos.map((x) => ({ clave: x.clave || '', valor: x.valor || '' })).filter((x) => x.clave && x.valor) : [];
+        pintarFavoritos();
+        pintarVistaLecturaPerfil(p);
+      }
+
+      function validarCumpleWeb(diaStr, mesStr, anioStr) {
+        if (!diaStr && !mesStr) return anioStr ? 'Falta día y mes.' : '';
+        const dia = Number(diaStr);
+        const mes = Number(mesStr);
+        const anioActual = new Date().getFullYear();
+        if (anioStr && (Number(anioStr) < 1900 || Number(anioStr) > anioActual)) return 'Año no válido.';
+        const anioRef = anioStr ? Number(anioStr) : 2000;
+        const maxDias = new Date(anioRef, mes, 0).getDate();
+        if (!dia || !mes || mes < 1 || mes > 12 || dia < 1 || dia > maxDias) return 'Fecha de cumpleaños no válida.';
+        return '';
       }
 
       function optimizarFotoPerfil(archivo) {
@@ -733,6 +1567,8 @@
               canvas.width = 240;
               canvas.height = 240;
               const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
               ctx.drawImage(img, sx, sy, lado, lado, 0, 0, 240, 240);
               resolve(canvas.toDataURL('image/jpeg', 0.72));
             };
@@ -742,71 +1578,85 @@
         });
       }
 
-      async function guardarFotoEnCuenta(nuevaFoto) {
+      function limpiarRealtime() {
+        clearTimeout(realtimeTimer);
+        realtimeTimer = null;
+        if (realtimeCanal) {
+          cliente.removeChannel(realtimeCanal);
+          realtimeCanal = null;
+        }
+      }
+
+      function conectarRealtime(listaEspacios) {
+        limpiarRealtime();
+        if (!listaEspacios.length) return;
+        let canal = cliente.channel('cuenta-espacios');
+        listaEspacios.forEach((esp) => {
+          canal = canal.on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'espacios', filter: `id=eq.${esp.id}` },
+            () => {
+              if (Date.now() - ultimaEscrituraLocal < 1800) return;
+              clearTimeout(realtimeTimer);
+              realtimeTimer = setTimeout(() => cargarCuenta(true), 300);
+            }
+          );
+        });
+        realtimeCanal = canal.subscribe();
+      }
+
+      async function sincronizarEnSupabase(metaData, aplicarAEspacioPerfil, ahoraISO) {
+        const { miembros, espacios } = estadoCuenta;
+        ultimaEscrituraLocal = Date.now();
+        const { error: errMeta } = await cliente.auth.updateUser({ data: metaData });
+        if (errMeta) throw errMeta;
+
+        await Promise.all(espacios.map(async (esp) => {
+          const miembro = miembros.find((m) => m.espacio_id === esp.id);
+          const clavePerfil = miembro?.lado === 'b' ? 'pareja' : 'yo';
+          const datos = JSON.parse(JSON.stringify(esp.datos || {}));
+          datos[clavePerfil] = aplicarAEspacioPerfil(datos[clavePerfil] || {});
+          const { error: errEspacio } = await cliente
+            .from('espacios')
+            .update({ datos, actualizado: ahoraISO })
+            .eq('id', esp.id);
+          if (errEspacio) throw errEspacio;
+          esp.datos = datos;
+        }));
+        if (cacheExport) cacheExport.espacios = espacios;
+      }
+
+      async function guardarFotosEnCuenta(nuevasFotos, mensajeExito) {
         if (!estadoCuenta) return;
         mostrarMsg(accountMsg, '', false);
-        changePhotoBtn.disabled = true;
-        removePhotoBtn.disabled = true;
+        avatarBtn.disabled = true;
+        pencilBtn.disabled = true;
         try {
-          const { miembros, espacios, inicial } = estadoCuenta;
+          const limpias = nuevasFotos.filter(Boolean).slice(0, 3);
+          const principal = limpias[0] || '';
           const ahora = Date.now();
-          const ahoraISO = new Date(ahora).toISOString();
+          const patch = { foto: principal, fotos: limpias, fotoU: ahora };
 
-          const { error: errMeta } = await cliente.auth.updateUser({
-            data: { foto: nuevaFoto || '', fotoU: ahora },
-          });
-          if (errMeta) throw errMeta;
+          await sincronizarEnSupabase(patch, (p) => ({ ...p, ...patch }), new Date(ahora).toISOString());
 
-          for (const esp of espacios) {
-            const miembro = miembros.find((m) => m.espacio_id === esp.id);
-            const clavePerfil = miembro?.lado === 'b' ? 'pareja' : 'yo';
-            const datos = JSON.parse(JSON.stringify(esp.datos || {}));
-            const perfilActual = datos[clavePerfil] || {};
-            const fotoAnterior = perfilActual.foto || '';
-            const prevFotos = Array.isArray(perfilActual.fotos) ? perfilActual.fotos.filter(Boolean) : [];
-
-            let siguientesFotos;
-            if (nuevaFoto) {
-              siguientesFotos = [nuevaFoto, ...prevFotos.filter((u) => u !== nuevaFoto && u !== fotoAnterior)].slice(0, 3);
-            } else {
-              siguientesFotos = prevFotos.filter((u) => u !== fotoAnterior);
-            }
-
-            datos[clavePerfil] = {
-              ...perfilActual,
-              foto: nuevaFoto || siguientesFotos[0] || '',
-              fotos: siguientesFotos,
-              fotoU: ahora,
-            };
-
-            const { error: errEspacio } = await cliente
-              .from('espacios')
-              .update({ datos, actualizado: ahoraISO })
-              .eq('id', esp.id);
-            if (errEspacio) throw errEspacio;
-            esp.datos = datos;
-          }
-
-          estadoCuenta.foto = nuevaFoto || '';
-          pintarAvatar(estadoCuenta.foto, inicial);
-          if (cacheExport) cacheExport.espacios = espacios;
+          estadoCuenta.fotos = limpias;
+          estadoCuenta.foto = principal;
+          pintarAvatar(limpias, estadoCuenta.inicial);
 
           mostrarMsg(
             accountMsg,
-            nuevaFoto
-              ? 'Foto de perfil actualizada y sincronizada con tu móvil.'
-              : 'Foto de perfil eliminada y sincronizada con tu móvil.',
+            mensajeExito || (principal ? 'Foto de perfil actualizada y sincronizada.' : 'Foto de perfil eliminada y sincronizada.'),
             false
           );
         } catch (err) {
           mostrarMsg(accountMsg, errorEnEspanol(err, 'No se pudo actualizar la foto. Inténtalo de nuevo.'), true);
         } finally {
-          changePhotoBtn.disabled = false;
-          removePhotoBtn.disabled = false;
+          avatarBtn.disabled = false;
+          pencilBtn.disabled = false;
         }
       }
 
-      async function cargarCuenta() {
+      async function cargarCuenta(silencioso = false) {
         let user = null;
         try {
           const { data } = await cliente.auth.getUser();
@@ -815,6 +1665,8 @@
           user = null;
         }
         if (!user) {
+          limpiarRealtime();
+          aplicarAcentoWeb('cereza');
           loadingView.hidden = true;
           loginView.hidden = false;
           accountView.hidden = true;
@@ -834,48 +1686,118 @@
         const nombreUsuario = usuario?.usuario || '';
         actualizarRuta(nombreUsuario);
 
-        accountTitle.textContent = nombreUsuario ? `@${nombreUsuario}` : 'Tu cuenta';
-        accountSubtitle.textContent = user.email || user.id;
+        valUsuario.textContent = nombreUsuario ? `@${nombreUsuario}` : '—';
+        valUsuario.classList.toggle('is-empty', !nombreUsuario);
+        accountUserInput.value = nombreUsuario;
+        valCorreo.textContent = user.email || '—';
+        accountEmailInput.value = user.email || '';
         const inicial = (nombreUsuario || user.email || '2').trim().charAt(0).toUpperCase();
 
         const lista = espacios || [];
         const listaMiembros = miembros || [];
 
-        let fotoActual = '';
+        const meta = user.user_metadata || {};
+        let mejorFotoU = Number(meta.fotoU) || (meta.foto ? 1 : 0);
+        let fotosMeta = Array.isArray(meta.fotos) ? meta.fotos.filter(Boolean) : [];
+        let fotosActuales = meta.foto
+          ? [meta.foto, ...fotosMeta.filter((u) => u !== meta.foto)].slice(0, 3)
+          : fotosMeta.slice(0, 3);
+
+        let mejorPerfilU = Number(meta.perfilU) || (meta.perfil ? 1 : 0);
+        let perfilActual = meta.perfil && typeof meta.perfil === 'object' ? { ...meta.perfil } : {};
+
         for (const esp of lista) {
           const miembro = listaMiembros.find((m) => m.espacio_id === esp.id);
           const clavePerfil = miembro?.lado === 'b' ? 'pareja' : 'yo';
-          const perfil = esp.datos?.[clavePerfil];
-          const fotoEspacio = perfil?.foto || (Array.isArray(perfil?.fotos) ? perfil.fotos[0] : '') || '';
-          if (fotoEspacio) {
-            fotoActual = fotoEspacio;
-            break;
+          const p = esp.datos?.[clavePerfil];
+          if (!p || typeof p !== 'object') continue;
+
+          const pFotoU = Number(p.fotoU) || (p.foto ? 1 : 0);
+          const pFotos = Array.isArray(p.fotos) && p.fotos.length ? p.fotos.filter(Boolean) : (p.foto ? [p.foto] : []);
+          if (pFotoU > mejorFotoU || (pFotoU === mejorFotoU && pFotos.length > fotosActuales.length)) {
+            mejorFotoU = pFotoU;
+            fotosActuales = pFotos;
+          }
+
+          const pPerfilU = Number(p.perfilU) || (p.nombre || p.cumple || p.tallas || p.detalles ? 1 : 0);
+          if (pPerfilU > mejorPerfilU) {
+            mejorPerfilU = pPerfilU;
+            perfilActual = p;
           }
         }
-        if (!fotoActual && user.user_metadata?.foto) {
-          fotoActual = user.user_metadata.foto;
-        }
 
+        const fotosLimpias = fotosActuales.slice(0, 3);
         estadoCuenta = {
           user,
+          usuario: nombreUsuario,
           miembros: listaMiembros,
           espacios: lista,
           inicial,
-          foto: fotoActual,
+          foto: fotosLimpias[0] || '',
+          fotos: fotosLimpias,
+          perfil: perfilActual,
         };
-        pintarAvatar(fotoActual, inicial);
+        accountTitle.textContent = perfilActual.nombre || nombreUsuario || 'Tu cuenta';
+        pintarAvatar(fotosLimpias, inicial);
+        rellenarFormularioPerfil(perfilActual);
 
         spacesSummary.textContent = lista.length
           ? `Tienes ${lista.length} ${lista.length === 1 ? 'espacio activo' : 'espacios activos'}.`
           : 'Todavía no tienes ningún espacio compartido.';
 
-        spacesList.innerHTML = '';
+        const spacesFrag = document.createDocumentFragment();
         lista.forEach((esp) => {
           const li = document.createElement('li');
+          const miembro = listaMiembros.find((m) => m.espacio_id === esp.id);
+          const claveOtro = miembro?.lado === 'b' ? 'yo' : 'pareja';
+          const otroNombre = esp.datos?.[claveOtro]?.nombre || '';
+          const desde = esp.datos?.desde || '';
           const esAmistad = esp.tipo === 'amistad';
-          li.innerHTML = `<span class="space-tag"><span class="space-dot${esAmistad ? ' is-friend' : ''}"></span>Espacio de ${esAmistad ? 'amistad' : 'pareja'}</span><span>${esp.codigo || ''}</span>`;
-          spacesList.appendChild(li);
+
+          const info = document.createElement('div');
+          info.className = 'space-info';
+
+          const tag = document.createElement('span');
+          tag.className = 'space-tag';
+          const dot = document.createElement('span');
+          dot.className = 'space-dot' + (esAmistad ? ' is-friend' : '');
+          tag.appendChild(dot);
+          tag.appendChild(document.createTextNode(`Espacio de ${esAmistad ? 'amistad' : 'pareja'}${otroNombre ? ` · ${otroNombre}` : ''}`));
+          info.appendChild(tag);
+
+          if (desde) {
+            const sub = document.createElement('span');
+            sub.className = 'space-sub';
+            sub.textContent = `Desde ${desde}`;
+            info.appendChild(sub);
+          }
+          li.appendChild(info);
+
+          if (esp.codigo) {
+            const actions = document.createElement('div');
+            actions.className = 'space-actions';
+            const codeSpan = document.createElement('span');
+            codeSpan.className = 'space-sub';
+            codeSpan.textContent = esp.codigo;
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn btn-ghost btn-xs';
+            copyBtn.textContent = 'Copiar';
+            copyBtn.addEventListener('click', async () => {
+              try {
+                await navigator.clipboard.writeText(esp.codigo);
+                copyBtn.textContent = 'Copiado';
+                setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1600);
+              } catch {}
+            });
+            actions.appendChild(codeSpan);
+            actions.appendChild(copyBtn);
+            li.appendChild(actions);
+          }
+
+          spacesFrag.appendChild(li);
         });
+        spacesList.replaceChildren(spacesFrag);
 
         cacheExport = {
           exportadoEn: new Date().toISOString(),
@@ -885,11 +1807,14 @@
           espacios: lista,
         };
 
-        loadingView.hidden = true;
-        loginView.hidden = true;
-        accountView.hidden = false;
-        headerBack.hidden = true;
-        headerLogout.hidden = false;
+        if (!silencioso) {
+          loadingView.hidden = true;
+          loginView.hidden = true;
+          accountView.hidden = false;
+          headerBack.hidden = true;
+          headerLogout.hidden = false;
+          conectarRealtime(lista);
+        }
       }
 
       loginForm.addEventListener('submit', async (e) => {
@@ -951,24 +1876,289 @@
         await cargarCuenta();
       });
 
-      [avatarBtn, changePhotoBtn].forEach((btn) => {
+      [avatarBtn, pencilBtn].forEach((btn) => {
         btn.addEventListener('click', () => photoInput.click());
       });
 
       photoInput.addEventListener('change', async () => {
-        const archivo = photoInput.files?.[0];
+        const archivos = Array.from(photoInput.files || []).slice(0, 3);
         photoInput.value = '';
-        if (!archivo) return;
+        if (!archivos.length) return;
         try {
-          const dataUri = await optimizarFotoPerfil(archivo);
-          await guardarFotoEnCuenta(dataUri);
+          const nuevas = await Promise.all(archivos.map(optimizarFotoPerfil));
+          const actuales = estadoCuenta?.fotos || [];
+          const siguientes = [...nuevas, ...actuales.filter((u) => !nuevas.includes(u))].slice(0, 3);
+          await guardarFotosEnCuenta(
+            siguientes,
+            nuevas.length > 1 ? `${nuevas.length} fotos añadidas y sincronizadas.` : 'Foto de perfil actualizada y sincronizada.'
+          );
         } catch (err) {
           mostrarMsg(accountMsg, errorEnEspanol(err, 'No se pudo procesar la imagen.'), true);
         }
       });
 
-      removePhotoBtn.addEventListener('click', () => {
-        guardarFotoEnCuenta('');
+      editNameBtn.addEventListener('click', () => {
+        valNombre.hidden = true;
+        editNameBox.hidden = false;
+        profNombre.focus();
+      });
+
+      cancelNameBtn.addEventListener('click', () => {
+        profNombre.value = estadoCuenta?.perfil?.nombre || '';
+        editNameBox.hidden = true;
+        valNombre.hidden = false;
+      });
+
+      saveNameBtn.addEventListener('click', async () => {
+        if (!estadoCuenta) return;
+        const nuevoNombre = profNombre.value.trim();
+        const ahora = Date.now();
+        const perfilNuevo = { ...(estadoCuenta.perfil || {}), nombre: nuevoNombre, perfilU: ahora };
+        saveNameBtn.disabled = true;
+        try {
+          await sincronizarEnSupabase({ perfil: perfilNuevo, perfilU: ahora }, (p) => ({ ...p, nombre: nuevoNombre, perfilU: ahora }), new Date(ahora).toISOString());
+          estadoCuenta.perfil = perfilNuevo;
+          const nombreMostrado = nombreVisibleDe(perfilNuevo);
+          valNombre.textContent = nombreMostrado;
+          valNombre.classList.toggle('is-empty', nombreMostrado === 'Sin definir');
+          accountTitle.textContent = nuevoNombre || estadoCuenta.usuario || 'Tu cuenta';
+          editNameBox.hidden = true;
+          valNombre.hidden = false;
+          mostrarToast('Nombre actualizado y sincronizado.', false);
+        } catch (err) {
+          mostrarToast(errorEnEspanol(err, 'No se pudo actualizar el nombre.'), true);
+        } finally {
+          saveNameBtn.disabled = false;
+        }
+      });
+
+      editUserBtn.addEventListener('click', () => {
+        valUsuario.hidden = true;
+        editUserBox.hidden = false;
+        accountUserInput.value = estadoCuenta?.usuario || '';
+        accountUserInput.focus();
+      });
+
+      cancelUserBtn.addEventListener('click', () => {
+        accountUserInput.value = estadoCuenta?.usuario || '';
+        editUserBox.hidden = true;
+        valUsuario.hidden = false;
+      });
+
+      saveUserBtn.addEventListener('click', async () => {
+        if (!estadoCuenta) return;
+        const nuevoUsuario = accountUserInput.value.trim().toLowerCase().replace(/^@+/, '');
+        if (!/^[a-z0-9_]{3,20}$/.test(nuevoUsuario)) {
+          mostrarToast('El usuario debe tener entre 3 y 20 caracteres (a-z, 0-9 o _).', true);
+          return;
+        }
+        if (nuevoUsuario === (estadoCuenta.usuario || '')) {
+          editUserBox.hidden = true;
+          valUsuario.hidden = false;
+          mostrarToast('Ese ya es tu usuario actual.', false);
+          return;
+        }
+        saveUserBtn.disabled = true;
+        try {
+          const { data, error } = await cliente.rpc('cambiar_usuario', { nuevo_usuario: nuevoUsuario });
+          if (error) throw error;
+          if (data?.error) {
+            mostrarToast(data.error, true);
+            return;
+          }
+          const usuarioFinal = data?.usuario || nuevoUsuario;
+          estadoCuenta.usuario = usuarioFinal;
+          if (estadoCuenta.user) {
+            estadoCuenta.user.user_metadata = { ...(estadoCuenta.user.user_metadata || {}), usuario: usuarioFinal };
+          }
+          valUsuario.textContent = `@${usuarioFinal}`;
+          valUsuario.classList.remove('is-empty');
+          accountUserInput.value = usuarioFinal;
+          if (!estadoCuenta.perfil?.nombre) {
+            accountTitle.textContent = usuarioFinal;
+          }
+          if (cacheExport) cacheExport.usuario = usuarioFinal;
+          actualizarRuta(usuarioFinal);
+          editUserBox.hidden = true;
+          valUsuario.hidden = false;
+          cliente.auth.refreshSession().catch(() => {});
+          mostrarToast('Usuario actualizado y sincronizado.', false);
+        } catch (err) {
+          mostrarToast(errorEnEspanol(err, 'No se pudo actualizar el usuario.'), true);
+        } finally {
+          saveUserBtn.disabled = false;
+        }
+      });
+
+      editEmailBtn.addEventListener('click', () => {
+        valCorreo.hidden = true;
+        editEmailBox.hidden = false;
+        accountEmailInput.focus();
+      });
+
+      cancelEmailBtn.addEventListener('click', () => {
+        accountEmailInput.value = estadoCuenta?.user?.email || '';
+        editEmailBox.hidden = true;
+        valCorreo.hidden = false;
+      });
+
+      editPassBtn.addEventListener('click', () => {
+        const abriendo = passDrawer.hidden;
+        valPass.hidden = abriendo;
+        passDrawer.hidden = !abriendo;
+        if (abriendo) newPass.focus();
+        mostrarMsg(passMsg, '', false);
+      });
+
+      cancelPassBtn.addEventListener('click', () => {
+        passDrawer.hidden = true;
+        valPass.hidden = false;
+        newPass.value = '';
+        confirmPass.value = '';
+        mostrarMsg(passMsg, '', false);
+      });
+
+      editProfileBtn.addEventListener('click', () => {
+        profileReadView.hidden = true;
+        profileForm.hidden = false;
+        editProfileBtn.hidden = true;
+      });
+
+      cancelProfileBtn.addEventListener('click', () => {
+        rellenarFormularioPerfil(estadoCuenta?.perfil || {});
+        profileForm.hidden = true;
+        profileReadView.hidden = false;
+        editProfileBtn.hidden = false;
+      });
+
+      saveEmailBtn.addEventListener('click', async () => {
+        if (!estadoCuenta) return;
+        const nuevoCorreo = accountEmailInput.value.trim();
+        if (!nuevoCorreo || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(nuevoCorreo)) {
+          mostrarToast('Introduce un correo electrónico válido.', true);
+          return;
+        }
+        if (nuevoCorreo === (estadoCuenta.user?.email || '')) {
+          editEmailBox.hidden = true;
+          valCorreo.hidden = false;
+          mostrarToast('Ese ya es tu correo actual.', false);
+          return;
+        }
+        saveEmailBtn.disabled = true;
+        try {
+          const { error } = await cliente.auth.updateUser({ email: nuevoCorreo });
+          if (error) throw error;
+          editEmailBox.hidden = true;
+          valCorreo.hidden = false;
+          mostrarToast('Te hemos enviado un enlace de confirmación al nuevo correo.', false);
+        } catch (err) {
+          mostrarToast(errorEnEspanol(err, 'No se pudo actualizar el correo.'), true);
+        } finally {
+          saveEmailBtn.disabled = false;
+        }
+      });
+
+      profGenero.addEventListener('change', () => {
+        profPronombresWrap.hidden = profGenero.value !== 'otro';
+      });
+
+      addFavBtn.addEventListener('click', () => {
+        const clave = favKey.value.trim();
+        const valor = favVal.value.trim();
+        if (!clave || !valor) return;
+        favoritosActuales.push({ clave, valor });
+        favKey.value = '';
+        favVal.value = '';
+        pintarFavoritos();
+      });
+
+      profileForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!estadoCuenta) return;
+        mostrarMsg(profileMsg, '', false);
+
+        const diaStr = profDia.value.trim();
+        const mesStr = profMes.value.trim();
+        const anioStr = profAnio.value.trim();
+        const errCumple = validarCumpleWeb(diaStr, mesStr, anioStr);
+        if (errCumple) {
+          mostrarMsg(profileMsg, errCumple, true);
+          return;
+        }
+
+        if (favKey.value.trim() && favVal.value.trim()) {
+          favoritosActuales.push({ clave: favKey.value.trim(), valor: favVal.value.trim() });
+          favKey.value = '';
+          favVal.value = '';
+          pintarFavoritos();
+        }
+
+        const ahora = Date.now();
+        const ahoraISO = new Date(ahora).toISOString();
+        const pronombres = profGenero.value === 'otro'
+          ? profPronombres.value.trim().split(/[\s,]+/).filter(Boolean)
+          : [];
+        const perfilNuevo = {
+          nombre: profNombre.value.trim(),
+          genero: profGenero.value,
+          pronombres,
+          acento: acentoElegido,
+          cumple: diaStr && mesStr ? `${mesStr.padStart(2, '0')}-${diaStr.padStart(2, '0')}` : '',
+          cumpleAnio: diaStr && mesStr ? anioStr : '',
+          tallas: profTallas.value.trim(),
+          alergias: profAlergias.value.trim(),
+          detalles: profDetalles.value.trim(),
+          favoritos: favoritosActuales,
+          perfilU: ahora,
+        };
+
+        saveProfileBtn.disabled = true;
+        try {
+          await sincronizarEnSupabase(
+            { perfil: perfilNuevo, perfilU: ahora },
+            (p) => ({ ...p, ...perfilNuevo }),
+            ahoraISO
+          );
+          estadoCuenta.perfil = perfilNuevo;
+          rellenarFormularioPerfil(perfilNuevo);
+          profileForm.hidden = true;
+          profileReadView.hidden = false;
+          editProfileBtn.hidden = false;
+          mostrarToast('Perfil guardado y sincronizado con tu cuenta.', false);
+        } catch (err) {
+          mostrarMsg(profileMsg, errorEnEspanol(err, 'No se pudo guardar el perfil. Inténtalo de nuevo.'), true);
+        } finally {
+          saveProfileBtn.disabled = false;
+        }
+      });
+
+      passwordForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        mostrarMsg(passMsg, '', false);
+        const clave = newPass.value;
+        const rep = confirmPass.value;
+        if (clave.length < 6 || clave.length > 72 || !/[a-zA-Z]/.test(clave) || !/\d/.test(clave)) {
+          mostrarMsg(passMsg, 'La contraseña debe tener entre 6 y 72 caracteres e incluir letras y números.', true);
+          return;
+        }
+        if (clave !== rep) {
+          mostrarMsg(passMsg, 'Las contraseñas no coinciden.', true);
+          return;
+        }
+        savePassBtn.disabled = true;
+        try {
+          const { error } = await cliente.auth.updateUser({ password: clave });
+          if (error) throw error;
+          newPass.value = '';
+          confirmPass.value = '';
+          passDrawer.hidden = true;
+          valPass.hidden = false;
+          mostrarToast('Contraseña actualizada correctamente.', false);
+        } catch (err) {
+          mostrarMsg(passMsg, errorEnEspanol(err, 'No se pudo cambiar la contraseña.'), true);
+        } finally {
+          savePassBtn.disabled = false;
+        }
       });
 
       deleteBtn.addEventListener('click', async () => {
@@ -1004,6 +2194,7 @@
         });
       }
 
+      window.addEventListener('pagehide', limpiarRealtime);
       cargarCuenta();
     })();
   </script>
