@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yoakeyinn.app222",
+      "sha256_cert_fingerprints": ["2F:0C:44:11:42:DB:3D:31:37:9C:CD:E4:86:5A:5A:93:A4:56:40:13:94:8D:20:C4:8D:9F:C1:A7:60:C2:A0:BC"]
+    }
+  }
+]
