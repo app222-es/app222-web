@@ -26,36 +26,47 @@
 
     <h2>1. Datos que tratamos</h2>
     <ul>
-      <li><strong>Cuenta</strong>: correo electrónico, nombre de usuario y contraseña (guardada cifrada), o identificador de Google si accedes con Google.</li>
-      <li><strong>Perfil y contenido</strong>: tu perfil (nombre, cumpleaños, «Sobre mí», género y pronombres, gustos, tallas, alergias y hasta 3 fotos) y lo que añadas en cada espacio: notas (texto, foto o dibujo), recuerdos, deseos, planes, retos, fechas, estado de ánimo, respuestas a la pregunta del día, canciones dedicadas con toques rápidos y apuntes privados sobre la otra persona.</li>
-      <li><strong>Galería y bloqueo (en el móvil)</strong>: el acceso a la galería se usa solo para elegir o guardar fotos; el bloqueo biométrico o por PIN se gestiona localmente en tu dispositivo y nunca sale de él.</li>
-      <li><strong>Ubicación (opcional)</strong>: solo si la activas en Ajustes. Se comparte con la otra persona del espacio al abrir la app; el nombre del lugar lo calcula el servicio de geocodificación de tu móvil.</li>
+      <li><strong>Cuenta</strong>: correo electrónico, nombre de usuario y contraseña (guardada cifrada). Si accedes con Google, los datos básicos que Google facilita (correo, nombre, foto e identificador).</li>
+      <li><strong>Perfil y contenido</strong>: tu perfil (nombre, cumpleaños, «Sobre mí», género y pronombres, gustos, tallas, alergias y hasta 3 fotos) y lo que añadas en cada espacio: notas (texto, foto, dibujo o vídeo), recuerdos, deseos, planes, retos, fechas, apodos, estado de ánimo, preguntas propias y respuestas, canciones dedicadas y toques de «pensando en ti». Tus apuntes privados sobre la otra persona se quedan en tu móvil.</li>
+      <li><strong>Fotos de perfil</strong>: las de tu cuenta se guardan aparte del resto de sus datos, donde solo tú puedes leerlas; en cada espacio las ve la otra persona.</li>
+      <li><strong>Cámara y micrófono (opcionales)</strong>: la cámara se usa para hacer las fotos y los vídeos de las notas; el micrófono, para grabar el sonido de esos vídeos y para dictar. La app pide permiso para usarlos; sin el del micrófono, los vídeos se graban sin audio. Una foto o un vídeo solo se comparte si confirmas el envío. Los vídeos (de hasta 30 segundos y 25 MB) se pueden grabar o elegir de la galería.</li>
+      <li><strong>Dictado por voz (opcional)</strong>: puedes dictar notas en el chat y la respuesta a la pregunta del día. 222 no guarda el audio ni lo envía a sus servidores; solo conserva el texto, si lo envías o lo guardas.</li>
+      <li><strong>Galería y bloqueo (en el móvil)</strong>: el acceso a la galería se usa solo para elegir fotos y vídeos o para guardar fotos; el bloqueo biométrico o por PIN se gestiona localmente en tu dispositivo y nunca sale de él.</li>
+      <li><strong>Ubicación (opcional)</strong>: solo si la activas o pulsas «Compartir». La otra persona del espacio ve tu último punto; no se guarda un historial de recorridos. Si la activas y eliges «Permitir siempre», se actualiza también con la app cerrada, con una notificación fija; si no, al abrir la app. El nombre del lugar lo calcula el servicio de geocodificación de tu móvil. Si la desactivas o pulsas «Dejar de compartir», no se envían más posiciones y tu punto se borra del espacio abierto; si cierras sesión o cambias de espacio, el último punto puede seguir visible allí.</li>
       <li><strong>Notificaciones (opcional)</strong>: si las activas, se guarda un identificador del dispositivo para avisarte de las novedades.</li>
-      <li><strong>Errores graves</strong>: si la app falla, se envía el momento, el texto técnico del error y la versión del sistema, sin tu contenido.</li>
+      <li><strong>Errores</strong>: si la app sufre un fallo grave, envía sola al desarrollador el texto técnico del error, la versión de la app y del sistema y la hora, sin tu contenido ni tu cuenta. Si pulsas «Notificar al desarrollador» (en la pantalla del fallo) o «Enviar registro al desarrollador» (en Ajustes, con los últimos errores guardados en tu móvil), el envío sí incluye el identificador de tu cuenta.</li>
+      <li><strong>Dirección IP</strong>: para frenar abusos (inicios de sesión fallidos, comprobación de nombres de usuario y avisos de error), el servidor la guarda temporalmente.</li>
     </ul>
 
     <h2>2. Quién puede ver tus datos</h2>
-    <p>Cada espacio es independiente y su contenido compartido solo lo ven las dos personas que lo forman. Lo que reservas en la lista de deseos como sorpresa y tus apuntes privados solo los ves tú. Mientras ves una foto, la app bloquea las capturas de pantalla, y con el bloqueo activado también oculta la app en la vista de recientes. Los widgets de pantalla de inicio muestran datos guardados en tu móvil aunque el bloqueo esté activo; las fotos solo aparecen en ellos si lo activas en Ajustes (y puedes elegir difuminarlas).</p>
+    <p>Cada espacio es independiente y, dentro de la app, su contenido compartido solo lo ven las dos personas que lo forman, con una excepción: cada vídeo de una nota se guarda con un enlace propio, y quien tenga ese enlace puede verlo sin iniciar sesión mientras el archivo exista. El contenido no va cifrado de extremo a extremo, así que quien administra 222 tiene acceso técnico a él en el servidor.</p>
+    <p>Lo que reservas en la lista de deseos como sorpresa y tus apuntes privados solo los ves tú. La app bloquea las capturas de pantalla mientras muestra fotos de perfil, fotos de notas difuminadas o fotos que te envían sin permitir la descarga (no así los vídeos ni los dibujos), y con el bloqueo activado también se oculta en la vista de recientes. Los widgets de pantalla de inicio muestran datos guardados en tu móvil aunque el bloqueo esté activo; las fotos solo aparecen en ellos si activas «Fotos en widgets» en Ajustes, y las enviadas como difuminadas se ven difuminadas.</p>
 
     <h2>3. Servicios de terceros</h2>
     <ul>
-      <li><strong>Supabase</strong> (servidores en la UE): almacena la cuenta y los datos de sincronización, con acceso restringido a los miembros de cada espacio.</li>
-      <li><strong>Brevo</strong>: envía los correos de verificación y recuperación de contraseña.</li>
-      <li><strong>Google</strong>: solo si eliges acceder con tu cuenta de Google.</li>
-      <li><strong>OpenStreetMap</strong>: el mapa de la función de ubicación se descarga de los servidores de la Fundación OpenStreetMap, que recibe tu dirección IP y la zona del mapa que se solicita, no tu nombre ni tu cuenta. Si tocas el mapa, se abre openstreetmap.org en el navegador. Su política: <a href="https://osmfoundation.org/wiki/Privacy_Policy">osmfoundation.org/wiki/Privacy_Policy</a>.</li>
-      <li><strong>YouTube</strong>: al añadir una canción dedicada, la app consulta el título y la portada del enlace en YouTube.</li>
-      <li><strong>Expo</strong>: entrega las notificaciones push y las actualizaciones de la app.</li>
+      <li><strong>Supabase</strong> (servidores en la UE): almacena la cuenta, los datos de sincronización, los vídeos de las notas y los avisos de error, con acceso restringido a los miembros de cada espacio (salvo lo indicado en el apartado 2).</li>
+      <li><strong>Brevo</strong>: envía los correos de verificación y recuperación de contraseña, y hace llegar los avisos de error al desarrollador.</li>
+      <li><strong>Google</strong>: si eliges acceder con tu cuenta de Google y, en Android, para entregar las notificaciones (Firebase).</li>
+      <li><strong>Reconocimiento de voz de tu móvil</strong> (en Android, normalmente de Google): solo cuando dictas, convierte tu voz en texto. La app no le obliga a hacerlo en el propio dispositivo, así que puede enviar el audio a sus servidores según su propia política de privacidad.</li>
+      <li><strong>OpenStreetMap</strong>: el mapa de la función de ubicación se descarga de los servidores de la Fundación OpenStreetMap, que recibe tu dirección IP y la zona del mapa que se solicita, no tu nombre ni tu cuenta. Si tocas el mapa, se abre openstreetmap.org en el navegador con ese punto. Su política: <a href="https://osmfoundation.org/wiki/Privacy_Policy">osmfoundation.org/wiki/Privacy_Policy</a>.</li>
+      <li><strong>YouTube</strong>: al añadir una canción dedicada con un enlace de YouTube, la app consulta allí su título y su portada.</li>
+      <li><strong>Apple (iTunes)</strong>: al buscar una canción, recibe lo que escribes en el buscador; las portadas de los resultados se descargan de sus servidores.</li>
+      <li><strong>Expo</strong>: entrega las notificaciones push y las actualizaciones de la app. El texto de los avisos que envía la app (tu nombre y, según el caso, una fecha o una canción) pasa por Expo y Google.</li>
+      <li><strong>Esta web</strong>: se aloja en GitHub Pages; algunas páginas cargan tipografías de Google y «Mi cuenta», además, una librería de jsDelivr. Esos servicios reciben tu dirección IP. «Mi cuenta» guarda tu sesión y tu tema en el navegador.</li>
     </ul>
 
     <h2>4. Conservación y eliminación</h2>
     <ul>
-      <li>Las notas desaparecen de la app a las 24 horas.</li>
-      <li>Puedes cerrar un espacio desde <strong>Ajustes → Cerrar este espacio</strong>: se borra el contenido compartido para las dos personas.</li>
-      <li>Puedes eliminar tu cuenta desde <strong>Ajustes → Eliminar cuenta</strong>: se borran de forma permanente tu cuenta, tus espacios y tus datos. Las copias de seguridad que guardes en tu portapapeles quedan fuera de nuestros servidores.</li>
+      <li>Las notas (texto, fotos, dibujos y vídeos) se borran a las 24 horas, también del servidor, aunque nadie abra la app. Si borras antes una nota tuya con vídeo, la app pide borrar su archivo en ese momento. Las copias guardadas en la galería no se borran.</li>
+      <li>Puedes cerrar un espacio desde <strong>Ajustes → Cerrar este espacio</strong>: se borra del servidor el contenido compartido, para las dos personas.</li>
+      <li>Puedes eliminar tu cuenta desde <strong>Ajustes → Eliminar mi cuenta</strong> o en <a href="/cuenta">app222.es/cuenta</a>: se borran de forma permanente tu cuenta, tus fotos de perfil, tus espacios y sus datos.</li>
+      <li>Al cerrar un espacio o eliminar la cuenta, los vídeos que sigan subidos se borran al cumplir sus 24 horas.</li>
+      <li>Los avisos de error ligados a tu cuenta se borran con ella, salvo la copia que llega por correo al desarrollador. Las cuentas sin confirmar se borran pasado un día.</li>
+      <li>Las copias de seguridad y los archivos de datos que guardes tú quedan fuera de nuestros servidores.</li>
     </ul>
 
     <h2>5. Tus derechos</h2>
-    <p>Puedes pedir acceso, rectificación, supresión, portabilidad u oposición sobre tus datos escribiendo a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">app222admin@gmail.com</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
+    <p>Puedes descargar una copia de tus datos con «Descargar mis datos» en Ajustes o en <a href="/cuenta">app222.es/cuenta</a>. Además, puedes pedir acceso, rectificación, supresión, portabilidad u oposición sobre tus datos escribiendo a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">app222admin@gmail.com</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
 
     <h2>6. Contacto</h2>
     <p>Para cualquier consulta sobre privacidad, escribe a <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=app222admin@gmail.com" target="_blank" rel="noopener">app222admin@gmail.com</a>.</p>
